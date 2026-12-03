@@ -31,7 +31,20 @@ func TestAuthRoutes(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	refresh := request(router, http.MethodPost, "/api/v1/refresh", "", "Bearer "+tokens.RefreshToken)
+	cookies := login.Result().Cookies()
+	if len(cookies) != 1 || cookies[0].Name != "refresh_token" || !cookies[0].HttpOnly || cookies[0].SameSite != http.SameSiteLaxMode || cookies[0].Path != "/api/v1" || cookies[0].MaxAge <= 0 {
+		t.Fatalf("invalid refresh cookie: %+v", cookies)
+	}
+	if tokens.AccessToken == "" || tokens.RefreshToken != "" || bytes.Contains(login.Body.Bytes(), []byte(`"refresh_token"`)) {
+		t.Fatalf("access JWT must be in JSON and refresh JWT only in cookie: %s", login.Body.String())
+	}
+	if login.Header().Get("Cache-Control") != "no-store" {
+		t.Fatal("token response must not be cached")
+	}
+	req := httptest.NewRequest(http.MethodPost, "/api/v1/refresh", nil)
+	req.AddCookie(cookies[0])
+	refresh := httptest.NewRecorder()
+	router.ServeHTTP(refresh, req)
 	if refresh.Code != http.StatusOK {
 		t.Fatalf("refresh status: %d; body: %s", refresh.Code, refresh.Body.String())
 	}

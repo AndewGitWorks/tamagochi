@@ -143,6 +143,21 @@ func (s *AuthService) Refresh(ctx context.Context, refreshToken string) (TokenPa
 	return s.issuePair(ctx, user)
 }
 
+// Logout revokes the supplied refresh session. Expired or already revoked
+// sessions are harmless, making logout idempotent.
+func (s *AuthService) Logout(ctx context.Context, refreshToken string) error {
+	claims, err := security.VerifyJWT(refreshToken, s.jwtSecret, s.issuer, "refresh", s.now())
+	if err != nil {
+		return nil
+	}
+	id, err := strconv.ParseInt(claims.Subject, 10, 64)
+	if err != nil || id <= 0 {
+		return nil
+	}
+	_, err = s.refreshSessions.Consume(ctx, claims.ID, id)
+	return err
+}
+
 func (s *AuthService) issuePair(ctx context.Context, user User) (TokenPair, error) {
 	now := s.now().UTC()
 	access, accessExpiry, _, err := s.issueToken(user, "access", s.accessTTL, now)

@@ -7,13 +7,18 @@ services:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - POSTGRES_DB=${POSTGRES_DB}
     volumes:
-      - ${PROJECT_ROOT}/out/pgdata:/var/lib/postgresql
+      - ${PROJECT_ROOT:-.}/out/pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
     restart: always
 
   tamagochi-postgres-migrate:
     image: migrate/migrate:v4.19.1
     volumes:
-      - ${PROJECT_ROOT}/migrations:/migrations
+      - ${PROJECT_ROOT:-.}/migrations:/migrations
 
   port-forwarder:
     image: alpine/socat
@@ -23,5 +28,6 @@ services:
     ports:
       - "127.0.0.1:5432:5432"
     depends_on:
-      - tamagochi-postgres
+      tamagochi-postgres:
+        condition: service_healthy
     restart: always

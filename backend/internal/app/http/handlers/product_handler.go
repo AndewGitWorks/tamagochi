@@ -2,9 +2,11 @@ package http
 
 import (
 	"encoding/json"
+	"log"
 	"net/http"
 
 	"github.com/AndewGitWorks/tamagochi/backend/internal/domain/products"
+	"github.com/AndewGitWorks/tamagochi/backend/internal/platform/localimages"
 )
 
 type productInput struct {
@@ -18,10 +20,11 @@ type productInput struct {
 
 type ProductHandler struct {
 	service *products.Service
+	files   *localimages.Store
 }
 
-func NewProductHandler(service *products.Service) *ProductHandler {
-	return &ProductHandler{service: service}
+func NewProductHandler(service *products.Service, files *localimages.Store) *ProductHandler {
+	return &ProductHandler{service: service, files: files}
 }
 
 func (input productInput) product(id int64) products.Product {
@@ -74,82 +77,14 @@ func (h *ProductHandler) DeleteProduct(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	respondDeleted(w, h.service.Delete(r.Context(), id))
-}
-
-func (h *ProductHandler) imageProduct(w http.ResponseWriter, r *http.Request) (int64, bool) {
-	return pathID(w, r, "productID")
-}
-
-type imageInput struct {
-	StorageKey string `json:"storage_key"`
-	SortOrder  int    `json:"sort_order"`
-}
-
-func (h *ProductHandler) CreateImage(w http.ResponseWriter, r *http.Request) {
-	productID, ok := h.imageProduct(w, r)
-	if !ok {
+	if err := h.service.Delete(r.Context(), id); err != nil {
+		writeCRUDError(w, err)
 		return
 	}
-	var input imageInput
-	if !decodeJSON(w, r, &input) {
-		return
+	if h.files != nil {
+		if err := h.files.DeleteProduct(id); err != nil {
+			log.Printf("clean up images for deleted product %d: %v", id, err)
+		}
 	}
-	image, err := h.service.CreateImage(r.Context(), products.Image{ProductID: productID, StorageKey: input.StorageKey, SortOrder: input.SortOrder})
-	respond(w, http.StatusCreated, image, err)
-}
-
-func (h *ProductHandler) UpdateImage(w http.ResponseWriter, r *http.Request) {
-	productID, ok := h.imageProduct(w, r)
-	if !ok {
-		return
-	}
-	id, ok := pathID(w, r, "id")
-	if !ok {
-		return
-	}
-	var input imageInput
-	if !decodeJSON(w, r, &input) {
-		return
-	}
-	image, err := h.service.UpdateImage(r.Context(), products.Image{ID: id, ProductID: productID, StorageKey: input.StorageKey, SortOrder: input.SortOrder})
-	respond(w, http.StatusOK, image, err)
-}
-
-func (h *ProductHandler) GetImage(w http.ResponseWriter, r *http.Request) {
-	productID, ok := h.imageProduct(w, r)
-	if !ok {
-		return
-	}
-	id, ok := pathID(w, r, "id")
-	if !ok {
-		return
-	}
-	image, err := h.service.GetImage(r.Context(), productID, id)
-	respond(w, http.StatusOK, image, err)
-}
-
-func (h *ProductHandler) ListImages(w http.ResponseWriter, r *http.Request) {
-	productID, ok := h.imageProduct(w, r)
-	if !ok {
-		return
-	}
-	limit, offset, ok := pagination(w, r)
-	if !ok {
-		return
-	}
-	result, err := h.service.ListImages(r.Context(), productID, limit, offset)
-	respond(w, http.StatusOK, result, err)
-}
-
-func (h *ProductHandler) DeleteImage(w http.ResponseWriter, r *http.Request) {
-	productID, ok := h.imageProduct(w, r)
-	if !ok {
-		return
-	}
-	id, ok := pathID(w, r, "id")
-	if !ok {
-		return
-	}
-	respondDeleted(w, h.service.DeleteImage(r.Context(), productID, id))
+	w.WriteHeader(http.StatusNoContent)
 }

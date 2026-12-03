@@ -1,14 +1,17 @@
 include .env
 export
 
-COMPOSE ?= docker-compose
+COMPOSE ?= docker compose
 DB_SERVICE := tamagochi-postgres
 FORWARDER_SERVICE := port-forwarder
 MIGRATION_SERVICE := tamagochi-postgres-migrate
 
 export PROJECT_ROOT := $(CURDIR)
 
-.PHONY: run-backend env-up env-down env-dropdown migrate-create migrate-up migrate-down migrate-action test-smoke test-regression test-coverage
+.PHONY: run-local run-backend env-up env-down env-dropdown migrate-create migrate-up migrate-down migrate-action migrate-version test-smoke test-regression test-coverage
+
+run-local: migrate-up
+	$(MAKE) run-backend
 
 run-backend:
 	cd backend && go run cmd/api/main.go
@@ -51,6 +54,11 @@ migrate-up: env-up
 migrate-down: env-up
 	$(MAKE) migrate-action action=down
 
+migrate-version: env-up
+	@$(COMPOSE) run --rm --no-deps $(MIGRATION_SERVICE) \
+		-path /migrations \
+		-database "postgres://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@$(DB_SERVICE):5432/$(POSTGRES_DB)?sslmode=disable&search_path=public" version
+
 migrate-action:
 	@if [ -z "$(action)" ]; then \
 		echo "Usage: make migrate-action action=up|down"; \
@@ -60,7 +68,7 @@ migrate-action:
 	if [ "$$ans" = "y" ]; then \
 		$(COMPOSE) run --rm --no-deps $(MIGRATION_SERVICE) \
 			-path /migrations \
-			-database "postgres://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@$(DB_SERVICE):5432/$(POSTGRES_DB)?sslmode=disable" \
+			-database "postgres://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@$(DB_SERVICE):5432/$(POSTGRES_DB)?sslmode=disable&search_path=public" \
 			"$(action)"; \
 	else \
 		echo "Migration cancelled."; \

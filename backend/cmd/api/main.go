@@ -9,15 +9,18 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
 
+	apphttp "github.com/AndewGitWorks/tamagochi/backend/internal/app/http/handlers"
 	"github.com/AndewGitWorks/tamagochi/backend/internal/app/http/routes"
 	"github.com/AndewGitWorks/tamagochi/backend/internal/domain/orders"
 	"github.com/AndewGitWorks/tamagochi/backend/internal/domain/products"
 	"github.com/AndewGitWorks/tamagochi/backend/internal/domain/users"
 	"github.com/AndewGitWorks/tamagochi/backend/internal/platform/database"
+	"github.com/AndewGitWorks/tamagochi/backend/internal/platform/localimages"
 	"github.com/AndewGitWorks/tamagochi/backend/internal/repository"
 )
 
@@ -46,7 +49,14 @@ func main() {
 	userStore := repository.NewPostgresUserStore(db)
 	productStore := repository.NewPostgresProductStore(db)
 	imageStore := repository.NewPostgresProductImageStore(db)
+	imageFiles, err := localimages.New(imageDirectory())
+	if err != nil {
+		log.Fatalf("initialize local image storage: %v", err)
+	}
 	if err := http.ListenAndServe(address, routes.NewRouter(service, routes.Config{
+		ImageFiles:     imageFiles,
+		AuthCookies:    authCookieConfig(),
+		AllowedOrigins: allowedOrigins(),
 		Users:          userStore,
 		UserService:    users.NewUserService(userStore),
 		ProfileService: users.NewProfileService(repository.NewPostgresProfileStore(db)),
@@ -59,6 +69,58 @@ func main() {
 	})); err != nil {
 		log.Fatal(err)
 	}
+}
+
+func imageDirectory() string {
+	if dir := os.Getenv("IMAGES_DIR"); dir != "" {
+		return dir
+	}
+	// Both `make run-backend` and `cd backend && go run ./cmd/api` use
+	// the repository-level images directory by default.
+	if _, err := os.Stat(filepath.Join("backend", "go.mod")); err == nil {
+		return "images"
+	}
+	if _, err := os.Stat("go.mod"); err == nil {
+		return filepath.Join("..", "images")
+	}
+	return "images"
+}
+
+func authCookieConfig() apphttp.AuthCookieConfig {
+	secure, err := strconv.ParseBool(envOrDefault("AUTH_COOKIE_SECURE", "false"))
+	if err != nil {
+		log.Fatal("AUTH_COOKIE_SECURE must be true or false")
+	}
+	sameSite := http.SameSiteLaxMode
+	switch strings.ToLower(envOrDefault("AUTH_COOKIE_SAMESITE", "lax")) {
+	case "lax":
+	case "strict":
+		sameSite = http.SameSiteStrictMode
+	case "none":
+		if !secure {
+			log.Fatal("AUTH_COOKIE_SAMESITE=none requires AUTH_COOKIE_SECURE=true")
+		}
+		sameSite = http.SameSiteNoneMode
+	default:
+		log.Fatal("AUTH_COOKIE_SAMESITE must be lax, strict or none")
+	}
+	return apphttp.AuthCookieConfig{Secure: secure, SameSite: sameSite}
+}
+
+func allowedOrigins() []string {
+	var origins []string
+	for _, value := range strings.Split(os.Getenv("CORS_ALLOWED_ORIGINS"), ",") {
+		origin := strings.TrimSpace(value)
+		if origin == "" {
+			continue
+		}
+		u, err := url.Parse(origin)
+		if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" || u.User != nil || u.Path != "" || u.RawQuery != "" || u.Fragment != "" {
+			log.Fatal("CORS_ALLOWED_ORIGINS must contain comma-separated HTTP(S) origins without paths or wildcards")
+		}
+		origins = append(origins, origin)
+	}
+	return origins
 }
 
 func databaseURLFromEnv() (string, error) {

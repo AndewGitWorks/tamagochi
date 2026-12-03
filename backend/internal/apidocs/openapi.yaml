@@ -1,0 +1,1972 @@
+openapi: 3.0.3
+info:
+  title: Tamagochi API
+  version: 1.0.0
+  description: Backend API for authentication, products, local product images, profiles, cart and orders. Run POST
+    /register or /login first, then paste access_token into Authorize → AccessToken. The browser stores the HttpOnly
+    refresh cookie; do not manually enter it in Authorize. Image uploads require an ADMIN account. Payments are
+    a university-project simulator.
+servers:
+- url: /api/v1
+  description: API on the same origin as Swagger UI
+tags:
+- name: Authentication
+- name: Health
+- name: Products
+- name: Images
+- name: Users
+- name: Profiles
+- name: Cart
+- name: Orders
+- name: Order items
+- name: Favorites
+paths:
+  /register:
+    post:
+      tags:
+      - Authentication
+      operationId: register
+      summary: Register a user
+      security: []
+      responses:
+        '201':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessTokenResponse'
+          headers:
+            Set-Cookie:
+              description: Sets or rotates the host-only HttpOnly refresh cookie. Secure on HTTPS; SameSite defaults
+                to Lax.
+              schema:
+                type: string
+              example: refresh_token=<refresh-JWT>; Path=/api/v1; HttpOnly; SameSite=Lax
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                - no-store
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterInput'
+  /login:
+    post:
+      tags:
+      - Authentication
+      operationId: login
+      summary: Log in
+      security: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessTokenResponse'
+          headers:
+            Set-Cookie:
+              description: Sets or rotates the host-only HttpOnly refresh cookie. Secure on HTTPS; SameSite defaults
+                to Lax.
+              schema:
+                type: string
+              example: refresh_token=<refresh-JWT>; Path=/api/v1; HttpOnly; SameSite=Lax
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                - no-store
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginInput'
+  /refresh:
+    post:
+      tags:
+      - Authentication
+      operationId: refreshSession
+      summary: Rotate the refresh cookie and issue a new access JWT
+      security:
+      - RefreshCookie: []
+      - LegacyRefreshToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessTokenResponse'
+          headers:
+            Set-Cookie:
+              description: Sets or rotates the host-only HttpOnly refresh cookie. Secure on HTTPS; SameSite defaults
+                to Lax.
+              schema:
+                type: string
+              example: refresh_token=<refresh-JWT>; Path=/api/v1; HttpOnly; SameSite=Lax
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                - no-store
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+      description: No request body. Single-use refresh sessions prevent replay. Invalid sessions expire the refresh
+        cookie. Cookie takes precedence over the optional Bearer fallback.
+  /logout:
+    post:
+      tags:
+      - Authentication
+      operationId: logout
+      summary: Revoke the refresh session and clear its cookie
+      security:
+      - {}
+      - RefreshCookie: []
+      - LegacyRefreshToken: []
+      responses:
+        '204':
+          description: Success.
+          headers:
+            Set-Cookie:
+              schema:
+                type: string
+              example: refresh_token=; Path=/api/v1; Max-Age=0; HttpOnly; SameSite=Lax
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                - no-store
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+      description: Idempotent; no request body. Existing access JWTs remain valid until their expiry.
+  /health:
+    get:
+      tags:
+      - Health
+      operationId: health
+      summary: Basic API health check
+      security: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                type: string
+                example: healthed
+        '500':
+          $ref: '#/components/responses/500'
+      description: Liveness only; does not check database connectivity or migration status.
+  /products:
+    get:
+      tags:
+      - Products
+      operationId: listProducts
+      summary: List products
+      security: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+        '400':
+          $ref: '#/components/responses/400'
+        '500':
+          $ref: '#/components/responses/500'
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+    post:
+      tags:
+      - Products
+      operationId: createProduct
+      summary: Create a product
+      security:
+      - AccessToken: []
+      responses:
+        '201':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      description: 'Requires ADMIN access. '
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductInput'
+  /products/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      description: Positive database ID.
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    get:
+      tags:
+      - Products
+      operationId: getProduct
+      summary: Get a product
+      security: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '400':
+          $ref: '#/components/responses/400'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+    put:
+      tags:
+      - Products
+      operationId: updateProduct
+      summary: Replace product fields
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      description: 'Requires ADMIN access. '
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductInput'
+    delete:
+      tags:
+      - Products
+      operationId: deleteProduct
+      summary: Delete a product and its local images
+      security:
+      - AccessToken: []
+      responses:
+        '204':
+          description: Success.
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      description: Requires ADMIN access. Referenced order items prevent deleting a product.
+  /products/{productID}/images:
+    parameters:
+    - name: productID
+      in: path
+      required: true
+      description: Positive database ID.
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    get:
+      tags:
+      - Images
+      operationId: listProductImages
+      summary: List image metadata and public URLs
+      security: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Image'
+        '400':
+          $ref: '#/components/responses/400'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+    post:
+      tags:
+      - Images
+      operationId: uploadProductImage
+      summary: Upload a product image
+      security:
+      - AccessToken: []
+      responses:
+        '201':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Image'
+          headers:
+            Location:
+              description: Public image URL.
+              schema:
+                type: string
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '413':
+          $ref: '#/components/responses/413'
+        '415':
+          $ref: '#/components/responses/415'
+        '500':
+          $ref: '#/components/responses/500'
+        '503':
+          $ref: '#/components/responses/503'
+      description: Requires ADMIN access. Upload exactly one JPEG, PNG or GIF, up to 10 MiB and 10000 pixels per
+        side. The server ignores the original filename and stores images/<productID>/<uuid-v4>.<extension>.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: JPEG, PNG or GIF, up to 10 MiB.
+                sort_order:
+                  type: integer
+                  minimum: 0
+                  default: 0
+              additionalProperties: false
+              required:
+              - file
+  /products/{productID}/images/{id}:
+    parameters:
+    - name: productID
+      in: path
+      required: true
+      description: Positive database ID.
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    - name: id
+      in: path
+      required: true
+      description: Positive database ID.
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    get:
+      tags:
+      - Images
+      operationId: getProductImage
+      summary: Download or display image bytes
+      security: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+            image/png:
+              schema:
+                type: string
+                format: binary
+            image/gif:
+              schema:
+                type: string
+                format: binary
+        '400':
+          $ref: '#/components/responses/400'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+        '503':
+          $ref: '#/components/responses/503'
+        '206':
+          description: Requested image byte range.
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+            image/png:
+              schema:
+                type: string
+                format: binary
+            image/gif:
+              schema:
+                type: string
+                format: binary
+        '304':
+          description: Image has not changed.
+        '416':
+          description: Requested byte range is not satisfiable.
+      description: Returns binary image content, not JSON metadata. Supports HEAD, byte ranges and conditional GET.
+    put:
+      tags:
+      - Images
+      operationId: reorderProductImage
+      summary: Change image sort order
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Image'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      description: Requires ADMIN access. Storage keys cannot be changed by clients. Upload a new image to replace
+        a file.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ImageOrderInput'
+    delete:
+      tags:
+      - Images
+      operationId: deleteProductImage
+      summary: Delete image metadata and the local file
+      security:
+      - AccessToken: []
+      responses:
+        '204':
+          description: Success.
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+      description: 'Requires ADMIN access. '
+  /users:
+    get:
+      tags:
+      - Users
+      operationId: listUsers
+      summary: List users
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+      description: 'Requires ADMIN access. '
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+  /users/me:
+    get:
+      tags:
+      - Users
+      operationId: getCurrentUser
+      summary: Get the current user
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/401'
+        '500':
+          $ref: '#/components/responses/500'
+    put:
+      tags:
+      - Users
+      operationId: updateCurrentUser
+      summary: Update the current user
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      description: Role and password hash cannot be supplied. Login changes invalidate existing tokens; log in again
+        with the new login.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserUpdateInput'
+    delete:
+      tags:
+      - Users
+      operationId: deleteCurrentUser
+      summary: Delete the current user
+      security:
+      - AccessToken: []
+      responses:
+        '204':
+          description: Success.
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      description: Existing orders prevent deleting the user.
+  /profiles/me:
+    get:
+      tags:
+      - Profiles
+      operationId: getCurrentProfile
+      summary: Get the current profile
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        '401':
+          $ref: '#/components/responses/401'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+    post:
+      tags:
+      - Profiles
+      operationId: saveCurrentProfile
+      summary: Save the current profile
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      description: Registration creates the profile. POST and PUT both save it; omitted bio/address fields become
+        empty strings.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfileInput'
+    put:
+      tags:
+      - Profiles
+      operationId: updateCurrentProfile
+      summary: Save the current profile
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      description: Registration creates the profile. POST and PUT both save it; omitted bio/address fields become
+        empty strings.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfileInput'
+    delete:
+      tags:
+      - Profiles
+      operationId: clearCurrentProfile
+      summary: Clear profile bio and address
+      security:
+      - AccessToken: []
+      responses:
+        '204':
+          description: Success.
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+      description: The required user-profile relationship is preserved.
+  /cart:
+    get:
+      tags:
+      - Cart
+      operationId: getCart
+      summary: Get the active cart and its items
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+        '401':
+          $ref: '#/components/responses/401'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+      description: Returns 404 when no active PENDING cart exists.
+  /cart/items:
+    post:
+      tags:
+      - Cart
+      operationId: addCartItem
+      summary: Add a product or increase its quantity
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      description: Creates the active cart if needed. Re-adding a product increments its existing quantity. Prices
+        come from the catalog.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddItemInput'
+  /cart/items/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      description: Positive database ID.
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    put:
+      tags:
+      - Cart
+      operationId: updateCartItem
+      summary: Replace cart item quantity
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuantityInput'
+    delete:
+      tags:
+      - Cart
+      operationId: removeCartItem
+      summary: Remove a cart item
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cart'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+  /cart/checkout:
+    post:
+      tags:
+      - Cart
+      operationId: checkout
+      summary: Check out the active cart
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      description: Requires at least one item. Copies the delivery address to the order and changes status to AWAITING_PAYMENT.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutInput'
+  /orders:
+    post:
+      tags:
+      - Orders
+      operationId: openCart
+      summary: Get or create the active pending order
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      description: Send an empty JSON object. Equivalent to opening the active cart.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OpenCartInput'
+    get:
+      tags:
+      - Orders
+      operationId: listOrders
+      summary: List the current user's orders
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Order'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '500':
+          $ref: '#/components/responses/500'
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+  /orders/{orderID}:
+    parameters:
+    - name: orderID
+      in: path
+      required: true
+      description: Positive database ID.
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    get:
+      tags:
+      - Orders
+      operationId: getOrder
+      summary: Get an order
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+      description: Users can read only their own orders; admins can read any order by ID.
+    put:
+      tags:
+      - Orders
+      operationId: changeOrderStatus
+      summary: Cancel an order or advance its delivery status
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      description: Users may cancel PENDING, AWAITING_PAYMENT or PAYMENT_FAILED orders. Admins advance PAID → DELIVERING
+        → DELIVERED. Other transitions return 409.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderStatusInput'
+    delete:
+      tags:
+      - Orders
+      operationId: deleteOrder
+      summary: Delete a pending or cancelled order
+      security:
+      - AccessToken: []
+      responses:
+        '204':
+          description: Success.
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+  /orders/{orderID}/payment:
+    parameters:
+    - name: orderID
+      in: path
+      required: true
+      description: Positive database ID.
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    post:
+      tags:
+      - Orders
+      operationId: simulatePayment
+      summary: Simulate approved or rejected payment
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      description: University-project simulator; no payment provider or real charge. approved=true marks PAID, false
+        (or omitted) marks PAYMENT_FAILED. Failed payments may be retried.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentInput'
+  /orders/{orderID}/items:
+    parameters:
+    - name: orderID
+      in: path
+      required: true
+      description: Positive database ID.
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    post:
+      tags:
+      - Order items
+      operationId: createOrderItem
+      summary: Create an item on a pending order
+      security:
+      - AccessToken: []
+      responses:
+        '201':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderItem'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddItemInput'
+    get:
+      tags:
+      - Order items
+      operationId: listOrderItems
+      summary: List order items
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrderItem'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+  /orders/{orderID}/items/{id}:
+    parameters:
+    - name: orderID
+      in: path
+      required: true
+      description: Positive database ID.
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    - name: id
+      in: path
+      required: true
+      description: Positive database ID.
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    get:
+      tags:
+      - Order items
+      operationId: getOrderItem
+      summary: Get an order item
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderItem'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+    put:
+      tags:
+      - Order items
+      operationId: updateOrderItem
+      summary: Replace a pending order item quantity
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderItem'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuantityInput'
+    delete:
+      tags:
+      - Order items
+      operationId: deleteOrderItem
+      summary: Delete a pending order item
+      security:
+      - AccessToken: []
+      responses:
+        '204':
+          description: Success.
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+  /likes:
+    get:
+      tags:
+      - Favorites
+      operationId: listFavorites
+      summary: List current user favorites
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Favorite'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '500':
+          $ref: '#/components/responses/500'
+      parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+  /likes/{productID}:
+    parameters:
+    - name: productID
+      in: path
+      required: true
+      description: Positive database ID.
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    post:
+      tags:
+      - Favorites
+      operationId: addFavorite
+      summary: Add a product to favorites
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Favorite'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '500':
+          $ref: '#/components/responses/500'
+      description: 'Idempotent: returns the existing favorite if it is already present.'
+    get:
+      tags:
+      - Favorites
+      operationId: getFavorite
+      summary: Get a current user favorite
+      security:
+      - AccessToken: []
+      responses:
+        '200':
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Favorite'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '404':
+          $ref: '#/components/responses/404'
+        '500':
+          $ref: '#/components/responses/500'
+    delete:
+      tags:
+      - Favorites
+      operationId: removeFavorite
+      summary: Remove a product from favorites
+      security:
+      - AccessToken: []
+      responses:
+        '204':
+          description: Success.
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '500':
+          $ref: '#/components/responses/500'
+      description: 'Idempotent: succeeds even if the favorite is already absent.'
+components:
+  securitySchemes:
+    AccessToken:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Access JWT returned in JSON by login/register/refresh. Paste only the token, without Bearer.
+    RefreshCookie:
+      type: apiKey
+      in: cookie
+      name: refresh_token
+      description: HttpOnly cookie set by the API; sent by the browser automatically. Swagger UI cannot manually
+        set this cookie.
+    LegacyRefreshToken:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Optional fallback for previously issued REFRESH JWTs. Do not use an access JWT here.
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+      - error
+    LoginInput:
+      type: object
+      properties:
+        login:
+          type: string
+          example: sasha
+        password:
+          type: string
+          format: password
+          example: correct-horse-battery-staple
+      additionalProperties: false
+      required:
+      - login
+      - password
+    RegisterInput:
+      type: object
+      properties:
+        login:
+          type: string
+          minLength: 3
+          maxLength: 24
+          pattern: ^[A-Za-z0-9_.-]{3,24}$
+          example: sasha
+        name:
+          type: string
+          minLength: 3
+          maxLength: 100
+          example: Sasha
+        surname:
+          type: string
+          minLength: 3
+          maxLength: 100
+          example: Rossi
+        email:
+          type: string
+          format: email
+          minLength: 3
+          maxLength: 100
+          example: sasha@example.com
+        phone_number:
+          type: string
+          pattern: ^\+[0-9]{9,14}$
+          example: '+15551234567'
+        password:
+          type: string
+          minLength: 8
+          format: password
+          example: correct-horse-battery-staple
+      additionalProperties: false
+      required:
+      - login
+      - name
+      - surname
+      - email
+      - phone_number
+      - password
+    UserUpdateInput:
+      type: object
+      properties:
+        login:
+          type: string
+          minLength: 3
+          maxLength: 24
+          pattern: ^[A-Za-z0-9_.-]{3,24}$
+          example: sasha
+        name:
+          type: string
+          minLength: 3
+          maxLength: 100
+          example: Sasha
+        surname:
+          type: string
+          minLength: 3
+          maxLength: 100
+          example: Rossi
+        email:
+          type: string
+          format: email
+          minLength: 3
+          maxLength: 100
+          example: sasha@example.com
+        phone_number:
+          type: string
+          pattern: ^\+[0-9]{9,14}$
+          example: '+15551234567'
+        password:
+          type: string
+          format: password
+          description: Omit or send an empty string to keep the password. A new password must contain at least 8
+            bytes.
+      additionalProperties: false
+      required:
+      - login
+      - name
+      - surname
+      - email
+      - phone_number
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          readOnly: true
+          example: 1
+        name:
+          type: string
+        surname:
+          type: string
+        login:
+          type: string
+        email:
+          type: string
+          format: email
+        phone_number:
+          type: string
+        version:
+          type: integer
+          format: int64
+        role:
+          type: string
+          example: USER
+          description: Registration assigns USER; clients cannot choose or update their role.
+      required:
+      - id
+      - name
+      - surname
+      - login
+      - email
+      - phone_number
+      - version
+      - role
+    AccessTokenResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+          description: Access JWT. Use Authorize → AccessToken, pasting the token without the Bearer prefix.
+        token_type:
+          type: string
+          enum:
+          - Bearer
+        access_expires_at:
+          type: string
+          format: date-time
+        refresh_expires_at:
+          type: string
+          format: date-time
+      required:
+      - access_token
+      - token_type
+      - access_expires_at
+      - refresh_expires_at
+    ProfileInput:
+      type: object
+      properties:
+        bio:
+          type: string
+          maxLength: 1000
+        address:
+          type: string
+          maxLength: 500
+      additionalProperties: false
+    Profile:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        user_id:
+          type: integer
+          format: int64
+        bio:
+          type: string
+        address:
+          type: string
+        orders_count:
+          type: integer
+          format: int64
+          minimum: 0
+      required:
+      - id
+      - user_id
+      - bio
+      - address
+      - orders_count
+    ProductInput:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 3
+          maxLength: 100
+          example: Purple Tamagochi
+        price:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,7})(\.[0-9]{1,2})?$
+          example: '19.99'
+          description: Decimal money string; never a floating-point number.
+        seria_title:
+          type: string
+          minLength: 3
+          maxLength: 100
+          default: NEWBIE
+        bio:
+          type: string
+        description:
+          type: string
+        specifications:
+          description: Any JSON value, or null.
+          example:
+            color: purple
+      additionalProperties: false
+      required:
+      - title
+      - price
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          readOnly: true
+        title:
+          type: string
+          minLength: 3
+          maxLength: 100
+          example: Purple Tamagochi
+        price:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,7})(\.[0-9]{1,2})?$
+          example: '19.99'
+          description: Decimal money string; never a floating-point number.
+        seria_title:
+          type: string
+          minLength: 3
+          maxLength: 100
+          default: NEWBIE
+        bio:
+          type: string
+        description:
+          type: string
+        specifications:
+          description: Any JSON value, or null.
+          example:
+            color: purple
+      required:
+      - id
+      - title
+      - price
+      - seria_title
+      - bio
+      - description
+      - specifications
+    Image:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        product_id:
+          type: integer
+          format: int64
+        storage_key:
+          type: string
+          example: 7/1f6d28b8-28b5-4cd6-9ea7-02e5764d5ef2.png
+          description: Server-generated path relative to images/. Clients cannot set it.
+        sort_order:
+          type: integer
+          minimum: 0
+        created_at:
+          type: string
+          format: date-time
+        url:
+          type: string
+          example: /api/v1/products/7/images/12
+          description: Public binary-image URL on this API origin.
+      required:
+      - id
+      - product_id
+      - storage_key
+      - sort_order
+      - created_at
+      - url
+    ImageOrderInput:
+      type: object
+      properties:
+        sort_order:
+          type: integer
+          minimum: 0
+          example: 0
+      additionalProperties: false
+      required:
+      - sort_order
+    Order:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        user_id:
+          type: integer
+          format: int64
+        number:
+          type: string
+        total_price:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,7})(\.[0-9]{1,2})?$
+          example: '19.99'
+          description: Decimal money string; never a floating-point number.
+        delivery_address:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum:
+          - PENDING
+          - AWAITING_PAYMENT
+          - PAID
+          - PAYMENT_FAILED
+          - DELIVERING
+          - DELIVERED
+          - CANCELLED
+      required:
+      - id
+      - user_id
+      - number
+      - total_price
+      - delivery_address
+      - created_at
+      - status
+    OrderItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        order_id:
+          type: integer
+          format: int64
+        product_id:
+          type: integer
+          format: int64
+        quantity:
+          type: integer
+          format: int64
+          minimum: 1
+        price:
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,7})(\.[0-9]{1,2})?$
+          example: '19.99'
+          description: Decimal money string; never a floating-point number.
+      required:
+      - id
+      - order_id
+      - product_id
+      - quantity
+      - price
+    Cart:
+      type: object
+      properties:
+        order:
+          $ref: '#/components/schemas/Order'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItem'
+      required:
+      - order
+      - items
+    AddItemInput:
+      type: object
+      properties:
+        product_id:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 7
+        quantity:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+      additionalProperties: false
+      required:
+      - product_id
+      - quantity
+    QuantityInput:
+      type: object
+      properties:
+        quantity:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 2
+      additionalProperties: false
+      required:
+      - quantity
+    CheckoutInput:
+      type: object
+      properties:
+        delivery_address:
+          type: string
+          minLength: 5
+          maxLength: 500
+          example: Moscow, Test street 1
+      additionalProperties: false
+      required:
+      - delivery_address
+    OrderStatusInput:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - PENDING
+          - AWAITING_PAYMENT
+          - PAID
+          - PAYMENT_FAILED
+          - DELIVERING
+          - DELIVERED
+          - CANCELLED
+          example: CANCELLED
+      additionalProperties: false
+      required:
+      - status
+    PaymentInput:
+      type: object
+      properties:
+        approved:
+          type: boolean
+          default: false
+          example: true
+      additionalProperties: false
+    OpenCartInput:
+      type: object
+      properties: {}
+      additionalProperties: false
+      example: {}
+    Favorite:
+      type: object
+      properties:
+        user_id:
+          type: integer
+          format: int64
+        product_id:
+          type: integer
+          format: int64
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - user_id
+      - product_id
+      - created_at
+  responses:
+    '400':
+      description: Invalid JSON, unknown fields, invalid IDs, pagination or entity data.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    '401':
+      description: Missing, invalid, expired or already-consumed token.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    '403':
+      description: Administrator role required, or request Origin is not allowed.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+        text/plain:
+          schema:
+            type: string
+    '404':
+      description: Entity or file not found. Orders belonging to other users are hidden.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    '409':
+      description: Unique field conflict, locked order, or forbidden order transition.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    '413':
+      description: Image or multipart request exceeds the size limit.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    '415':
+      description: File is not a supported JPEG, PNG or GIF image.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    '500':
+      description: Unexpected database, filesystem or internal error.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    '503':
+      description: Local image storage is not configured.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

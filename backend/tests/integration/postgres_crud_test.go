@@ -122,6 +122,9 @@ func TestPostgresCRUD(t *testing.T) {
 
 	order, err := orderStore.Create(ctx, orders.Order{UserID: user.ID, Number: "order-" + suffix})
 	check(err)
+	if order.DeliveryAddress != "" {
+		t.Fatalf("new pending cart must start with an empty delivery address: %+v", order)
+	}
 	item, err := itemStore.Create(ctx, orders.Item{OrderID: order.ID, ProductID: product.ID, Quantity: 2, Price: "0.01"})
 	check(err)
 	if item.Price != "12.34" {

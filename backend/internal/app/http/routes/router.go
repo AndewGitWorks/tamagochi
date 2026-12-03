@@ -3,13 +3,14 @@
 package routes
 
 import (
-	"log"
 	"net/http"
 
+	"github.com/AndewGitWorks/tamagochi/backend/internal/apidocs"
 	apphttp "github.com/AndewGitWorks/tamagochi/backend/internal/app/http/handlers"
 	"github.com/AndewGitWorks/tamagochi/backend/internal/domain/orders"
 	"github.com/AndewGitWorks/tamagochi/backend/internal/domain/products"
 	"github.com/AndewGitWorks/tamagochi/backend/internal/domain/users"
+	"github.com/AndewGitWorks/tamagochi/backend/internal/platform/localimages"
 )
 
 const APIV1Prefix = "/api/v1"
@@ -24,27 +25,36 @@ type Config struct {
 	CatalogService  *products.Service
 	OrderService    *orders.Service
 	FavoriteService *products.FavoriteService
+	ImageFiles      *localimages.Store
+	AuthCookies     apphttp.AuthCookieConfig
+	AllowedOrigins  []string
 }
 
 func NewRouter(auth *users.AuthService, configs ...Config) http.Handler {
 	api := http.NewServeMux()
-	authHandler := apphttp.NewAuthHandler(auth)
+	var config Config
+	if len(configs) > 0 {
+		config = configs[0]
+	}
+	authHandler := apphttp.NewAuthHandler(auth, config.AuthCookies)
 	api.HandleFunc("POST /register", authHandler.Register)
 	api.HandleFunc("POST /login", authHandler.Login)
 	api.HandleFunc("POST /refresh", authHandler.Refresh)
+	api.HandleFunc("POST /logout", authHandler.Logout)
 	api.HandleFunc("GET /health", apphttp.HealthCheck)
 	if len(configs) > 0 {
 		registerResources(api, auth, configs[0])
 	}
 
 	root := http.NewServeMux()
+	apidocs.Register(root)
 	root.Handle(APIV1Prefix+"/", http.StripPrefix(APIV1Prefix, api))
-	return cors(root)
+	return cors(root, config.AllowedOrigins, config.AuthCookies.Secure)
 }
 
 func registerResources(api *http.ServeMux, auth *users.AuthService, config Config) {
 	if config.CatalogService != nil {
-		productsHandler := apphttp.NewProductHandler(config.CatalogService)
+		productsHandler := apphttp.NewProductHandler(config.CatalogService, config.ImageFiles)
 		api.HandleFunc("GET /products", productsHandler.ListProducts)
 		api.HandleFunc("GET /products/{id}", productsHandler.GetProduct)
 		api.HandleFunc("POST /products", apphttp.RequireUser(auth, true, productsHandler.CreateProduct))
@@ -100,12 +110,43 @@ func registerResources(api *http.ServeMux, auth *users.AuthService, config Confi
 	}
 }
 
-func cors(next http.Handler) http.Handler {
+func cors(next http.Handler, origins []string, secure bool) http.Handler {
+	if len(origins) == 0 {
+		origins = []string{"http://localhost:5173", "http://127.0.0.1:5173"}
+	}
+	allowed := make(map[string]bool, len(origins))
+	for _, origin := range origins {
+		if origin != "*" {
+			allowed[origin] = true
+		}
+	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		log.Printf("CORS: %s %s", r.Method, r.URL.Path)
-		w.Header().Set("Access-Control-Allow-Origin", "*")
-		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
-		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+		w.Header().Add("Vary", "Origin")
+		origin := r.Header.Get("Origin")
+		if origin == "" && r.Header.Get("Sec-Fetch-Site") == "cross-site" && r.Method != http.MethodGet && r.Method != http.MethodHead && r.Method != http.MethodOptions {
+			http.Error(w, "cross-site request is not allowed", http.StatusForbidden)
+			return
+		}
+		scheme := "http"
+		if r.TLS != nil || secure {
+			scheme = "https"
+		}
+		if origin != "" {
+			if !allowed[origin] && origin != scheme+"://"+r.Host {
+				// Reject cross-origin mutations as well as their preflights. CORS
+				// alone would only hide the response, not prevent a cookie action.
+				if r.Method != http.MethodGet && r.Method != http.MethodHead {
+					http.Error(w, "origin is not allowed", http.StatusForbidden)
+					return
+				}
+			} else {
+				w.Header().Set("Access-Control-Allow-Origin", origin)
+				w.Header().Set("Access-Control-Allow-Credentials", "true")
+				w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+				w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+				w.Header().Set("Access-Control-Expose-Headers", "Location")
+			}
+		}
 		if r.Method == http.MethodOptions {
 			w.WriteHeader(http.StatusNoContent)
 			return

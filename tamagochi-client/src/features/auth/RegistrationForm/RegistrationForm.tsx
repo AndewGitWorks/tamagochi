@@ -35,13 +35,7 @@ export const RegistrationForm = () => {
 
     try {
       const authData = await registrationRequest(apiData);
-      tokenStorage.setTokens(
-        {
-          accessToken: authData.access_token,
-          refreshToken: authData.refresh_token,
-        },
-        'local',
-      );
+      tokenStorage.setAccessToken(authData.access_token);
       dispatch(setAuthenticated());
       navigate('/');
     } catch (err: unknown) {

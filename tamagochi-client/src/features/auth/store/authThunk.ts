@@ -5,27 +5,14 @@ import { refreshRequest } from '../services/authService';
 export const restoreSession = createAsyncThunk(
   'auth/restoreSession',
   async (_, { rejectWithValue }) => {
-    const refreshToken = tokenStorage.getRefreshToken();
-
-    if (!refreshToken) {
-      return rejectWithValue('No refresh token found');
-    }
-
     try {
-      const tokens = await refreshRequest({
-        headers: {
-          Authorization: `Bearer ${refreshToken}`,
-        },
-      });
+      const tokens = await refreshRequest();
 
-      tokenStorage.setTokens({
-        accessToken: tokens.access_token,
-        refreshToken: tokens.refresh_token,
-      });
+      tokenStorage.setAccessToken(tokens.access_token);
 
       return true;
     } catch {
-      tokenStorage.clearTokens();
+      tokenStorage.clearAccessToken();
       return rejectWithValue('Session expired or invalid');
     }
   },

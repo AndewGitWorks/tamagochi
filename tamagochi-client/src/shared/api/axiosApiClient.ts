@@ -3,10 +3,14 @@ import { tokenStorage } from '../utils/tokenStorage';
 import { store } from '@/store/store';
 import { setUnauthenticated } from '@/features/auth/store';
 
-const AUTH_ENDPOINTS = ['/login', '/register', '/refresh'];
+const AUTH_ENDPOINTS = ['/login', '/register', '/refresh', '/logout'];
+
+type AccessTokenResponse = {
+  access_token: string;
+};
 
 export const createAxiosApiClient = (baseURL: string) => {
-  const client = axios.create({ baseURL });
+  const client = axios.create({ baseURL, withCredentials: true });
 
   let isRefreshing = false;
   let failedQueue: Array<{ resolve: (token: string) => void; reject: (error: unknown) => void }> =
@@ -67,19 +71,11 @@ export const createAxiosApiClient = (baseURL: string) => {
         isRefreshing = true;
 
         try {
-          const refreshToken = tokenStorage.getRefreshToken();
-          if (!refreshToken) throw new Error('No refresh token');
-
-          const response = await axios.post(`${baseURL}/refresh`, null, {
-            headers: { Authorization: `Bearer ${refreshToken}` },
-          });
+          const response = await client.post<AccessTokenResponse>('/refresh');
 
           const tokens = response.data;
 
-          tokenStorage.setTokens({
-            accessToken: tokens.access_token,
-            refreshToken: tokens.refresh_token,
-          });
+          tokenStorage.setAccessToken(tokens.access_token);
 
           originalRequest.headers.set('Authorization', `Bearer ${tokens.access_token}`);
           processQueue(null, tokens.access_token);
@@ -87,7 +83,7 @@ export const createAxiosApiClient = (baseURL: string) => {
         } catch (refreshError) {
           processQueue(refreshError, null);
 
-          tokenStorage.clearTokens();
+          tokenStorage.clearAccessToken();
           store.dispatch(setUnauthenticated());
           return Promise.reject(refreshError);
         } finally {

@@ -22,16 +22,10 @@ export const LoginForm = () => {
   const dispatch = useAppDispatch();
 
   const onFormSubmit: SubmitHandler<LoginFields> = async (data) => {
-    const { login, password, rememberMe } = data;
+    const { login, password } = data;
     try {
       const authData = await loginRequest({ login, password });
-      tokenStorage.setTokens(
-        {
-          accessToken: authData.access_token,
-          refreshToken: authData.refresh_token,
-        },
-        rememberMe ? 'local' : 'session',
-      );
+      tokenStorage.setAccessToken(authData.access_token);
       dispatch(setAuthenticated());
       navigate('/');
     } catch (err: unknown) {

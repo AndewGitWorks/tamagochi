@@ -3,15 +3,14 @@ export type LoginRequestDTO = {
   password: string;
 };
 
-export type TokenPairDTO = {
+export type AccessTokenResponseDTO = {
   access_token: string;
   access_expires_at: string;
-  refresh_token: string;
   refresh_expires_at: string;
   token_type: 'Bearer';
 };
 
-export type LoginResponseDTO = TokenPairDTO;
+export type LoginResponseDTO = AccessTokenResponseDTO;
 
 export type RegistrationRequestDTO = {
   login: string;
@@ -22,10 +21,6 @@ export type RegistrationRequestDTO = {
   password: string;
 };
 
-export type RegistrationResponseDTO = TokenPairDTO;
+export type RegistrationResponseDTO = AccessTokenResponseDTO;
 
-export type RefreshRequestDTO = {
-  refreshToken: string;
-};
-
-export type RefreshResponseDTO = TokenPairDTO;
+export type RefreshResponseDTO = AccessTokenResponseDTO;

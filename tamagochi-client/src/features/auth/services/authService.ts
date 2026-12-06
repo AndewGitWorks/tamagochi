@@ -6,7 +6,6 @@ import {
   type RegistrationRequestDTO,
   type RefreshResponseDTO,
 } from './auth.types';
-import type { AxiosRequestConfig } from 'axios';
 
 export const loginRequest = async (credentials: LoginRequestDTO) => {
   const res = await axiosApi.post<LoginResponseDTO>('/login', credentials);
@@ -18,7 +17,7 @@ export const registrationRequest = async (credentials: RegistrationRequestDTO) =
   return res;
 };
 
-export const refreshRequest = async (config: AxiosRequestConfig) => {
-  const res = await axiosApi.post<RefreshResponseDTO>('/refresh', null, config);
+export const refreshRequest = async () => {
+  const res = await axiosApi.post<RefreshResponseDTO>('/refresh');
   return res;
 };

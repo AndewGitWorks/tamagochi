@@ -1,10 +1,11 @@
 import { axiosApi } from '@/shared/api';
-import {
-  type RegistrationResponseDTO,
-  type LoginRequestDTO,
-  type LoginResponseDTO,
-  type RegistrationRequestDTO,
-  type RefreshResponseDTO,
+
+import type {
+  LoginRequestDTO,
+  LoginResponseDTO,
+  RefreshResponseDTO,
+  RegistrationRequestDTO,
+  RegistrationResponseDTO,
 } from './auth.types';
 
 export const loginRequest = async (credentials: LoginRequestDTO) => {

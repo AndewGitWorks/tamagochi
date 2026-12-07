@@ -1,0 +1,39 @@
+.sectionTitle {
+  width: 400px;
+  height: 72px;
+  padding: 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  border-radius: 20px;
+  color: var(--color-background);
+  background-color: var(--color-white);
+}
+
+.leading {
+  width: 80px;
+  height: 52px;
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: var(--border-radius-xs);
+  color: var(--color-white);
+  background-color: var(--color-background);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 1px 1px 0 var(--color-pink);
+}
+
+.title {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--letter-spacing-small);
+  white-space: nowrap;
+}

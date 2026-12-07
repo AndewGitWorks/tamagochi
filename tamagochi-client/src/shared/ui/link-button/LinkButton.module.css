@@ -1,0 +1,30 @@
+.linkButton {
+  padding: 13px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: var(--border-radius-medium);
+  color: var(--color-white);
+  background-color: var(--color-pink-light);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 2px 2px var(--color-pink-shadow);
+  transition: opacity 0.2s ease;
+  letter-spacing: 0.07em;
+}
+
+@media (hover: hover) {
+  .linkButton:hover {
+    opacity: 0.8;
+  }
+}
+
+.linkButton:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
+}

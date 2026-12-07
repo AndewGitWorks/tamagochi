@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
+
 import { restoreSession } from './authThunk';
 
 type AuthStatus = 'initializing' | 'authenticated' | 'unauthenticated';

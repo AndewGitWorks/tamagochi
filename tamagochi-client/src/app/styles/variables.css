@@ -2,6 +2,7 @@
   /* Typography */
   --font-family-primary: 'Handjet', sans-serif;
   --letter-spacing: 0.04em;
+  --letter-spacing-small: 0.02em;
 
   /* Colors */
   --color-background: #000000;
@@ -9,9 +10,17 @@
   --color-pink: #ff55e4;
   --color-error: #ff8e8e;
   --color-white: #ffffff;
+  --color-purple: #b488f2;
+  --color-purple-shadow: #8d62c4;
+  --color-green: #81c24e;
+  --color-pink-light: #ff99e9;
+  --color-pink-soft: #ffb2f3;
+  --color-pink-shadow: #ff00d7;
+  --color-surface-muted: #d9d9d9;
 
   /* Buttons */
   --color-box-shadow-light: #ff55e4;
+  --color-box-shadow-green: #4ba900;
   --text-color-light: #ff55e4;
   --bg-color-light: #ffffff;
 

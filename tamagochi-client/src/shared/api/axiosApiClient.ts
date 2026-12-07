@@ -1,7 +1,9 @@
 import axios, { type AxiosRequestConfig } from 'axios';
-import { tokenStorage } from '../utils/tokenStorage';
-import { store } from '@/store/store';
+
 import { setUnauthenticated } from '@/features/auth/store';
+import { store } from '@/store/store';
+
+import { tokenStorage } from '../utils/tokenStorage';
 
 const AUTH_ENDPOINTS = ['/login', '/register', '/refresh', '/logout'];
 

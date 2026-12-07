@@ -1,0 +1,11 @@
+export type ProductDTO = {
+  id: number;
+  title: string;
+  price: string;
+  seria_title: string;
+  bio: string;
+  description: string;
+  specifications: unknown;
+};
+
+export type ProductsResponseDTO = ProductDTO[];

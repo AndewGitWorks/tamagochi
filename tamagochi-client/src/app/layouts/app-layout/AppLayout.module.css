@@ -1,0 +1,12 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.pageContainer {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  flex: 1;
+}

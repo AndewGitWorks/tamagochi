@@ -1,6 +1,8 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { tokenStorage } from '@/shared/utils/tokenStorage';
+
 import { refreshRequest } from '../services/authService';
+
+import { tokenStorage } from '@/shared/utils/tokenStorage';
 
 export const restoreSession = createAsyncThunk(
   'auth/restoreSession',

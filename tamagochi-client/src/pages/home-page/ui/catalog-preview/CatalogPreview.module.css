@@ -1,0 +1,113 @@
+.catalogPreview {
+  width: 100%;
+}
+
+.catalogHeader {
+  margin-bottom: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.catalogIcon {
+  width: 30px;
+  height: 25px;
+}
+
+.catalogButton {
+  width: 294px;
+  font-size: 24px;
+  text-shadow: 2px 2px var(--color-pink-shadow);
+}
+
+.catalogGrid {
+  width: 1232px;
+  margin-inline: -6px;
+
+  display: grid;
+  grid-template-columns: repeat(3, 400px);
+  gap: 16px;
+}
+
+.catalogCard {
+  position: relative;
+  width: 400px;
+  height: 350px;
+  padding: 10px;
+  overflow: hidden;
+
+  border-radius: 10px;
+  color: var(--color-background);
+
+  background-color: var(--color-white);
+}
+
+.cardImage {
+  position: absolute;
+  width: 380px;
+  height: 330px;
+}
+
+.cardTitle,
+.cardDescription,
+.cardArrow {
+  position: absolute;
+}
+
+.cardTitle {
+  top: 22px;
+  left: 14px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-small);
+}
+
+.cardDescription {
+  bottom: 10px;
+  left: 14px;
+  width: 180px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-small);
+}
+
+.cardArrow {
+  right: 10px;
+  bottom: 12px;
+  width: 40px;
+  height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: var(--border-radius-xs);
+  background-color: var(--color-pink-light);
+  box-shadow: 2px 3px var(--color-pink);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cardArrow svg {
+  width: 16px;
+  height: 23px;
+  transform: scaleX(-1);
+}
+
+@media (hover: hover) {
+  .catalogCard:hover .cardArrow {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 2px var(--color-pink);
+  }
+}
+
+.catalogCard:active .cardArrow {
+  transform: translate(2px, 3px);
+  box-shadow: none;
+}
+
+.catalogCard:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
+}

@@ -1,0 +1,1 @@
+export { HitProducts } from './HitProducts';

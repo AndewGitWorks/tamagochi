@@ -24,4 +24,5 @@ dist-ssr
 *.sw?
 STRUCTURE.MD
 NOTES.MD
+AGENTS.md
 coverage

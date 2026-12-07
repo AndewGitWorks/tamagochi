@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router';
+import { Outlet, ScrollRestoration } from 'react-router';
 
 import { Footer } from '@/app/layouts/app-layout/components/footer';
 import { Header } from '@/app/layouts/app-layout/components/header';
@@ -12,6 +12,7 @@ export const AppLayout = () => {
         <Header />
         <main>
           <Outlet />
+          <ScrollRestoration />
         </main>
       </div>
       <Footer />

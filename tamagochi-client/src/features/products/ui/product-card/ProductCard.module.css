@@ -1,7 +1,6 @@
 .productCard {
   letter-spacing: var(--letter-spacing-small);
-  height: 432px;
-  width: 296px;
+  width: 100%;
 }
 
 .productMedia {

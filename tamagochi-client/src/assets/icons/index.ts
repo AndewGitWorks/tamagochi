@@ -1,10 +1,10 @@
 export { default as EyeClosedIcon } from './eye-closed.svg?react';
 export { default as EyeOpenIcon } from './eye-open.svg?react';
 export { default as CheckIcon } from './check.svg?react';
-export { default as YandexLogoIcon } from './yandex-logo.svg?react';
-export { default as VKLogoIcon } from './vk-logo.svg?react';
 export { default as ProfileIcon } from './profile.svg?react';
 export { default as HeartIcon } from './heart.svg?react';
 export { default as BasketIcon } from './basket.svg?react';
 export { default as ArrowLeftIcon } from './arrow-left.svg?react';
 export { default as CatalogIcon } from './catalog-icon.svg?react';
+export { default as SearchIcon } from './search-icon.svg?react';
+export { default as ClearIcon } from './clear.svg?react';

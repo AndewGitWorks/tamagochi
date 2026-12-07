@@ -1,0 +1,31 @@
+.search {
+  width: 40%;
+}
+
+.inputSearch {
+  appearance: none;
+  font-size: 24px;
+}
+
+.inputSearch::-webkit-search-cancel-button {
+  display: none;
+}
+.clearButton,
+.icon {
+  width: 24px;
+  height: 24px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--color-background);
+}
+
+.clearButton {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+}

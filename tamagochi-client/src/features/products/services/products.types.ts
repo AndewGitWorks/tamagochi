@@ -9,3 +9,8 @@ export type ProductDTO = {
 };
 
 export type ProductsResponseDTO = ProductDTO[];
+
+export type ProductsQueryParams = {
+  limit: number;
+  offset: number;
+};

@@ -13,7 +13,7 @@ export const useProducts = () => {
 
   useEffect(() => {
     if (status === 'idle') {
-      dispatch(fetchProducts());
+      dispatch(fetchProducts({ limit: 100, offset: 0 }));
     }
   }, [dispatch, status]);
 

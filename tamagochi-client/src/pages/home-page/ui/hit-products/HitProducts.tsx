@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 
+import { ProductCard } from '@/features/products/ui';
 import { SectionTitle } from '@/shared/ui';
-import { ProductCard } from './ui/ProductCard';
 
 import { useProducts } from '@/features/products/hooks/useProducts';
 
@@ -59,7 +59,7 @@ export const HitProducts = () => {
 
       <ul ref={trackRef} className={styles.sliderTrack} onScroll={handleScroll}>
         {products.map((product) => (
-          <li key={product.id}>
+          <li key={product.id} className={styles.productSlide}>
             <ProductCard
               image={pinkTreasureJewelImage}
               name={product.title}

@@ -1,9 +1,9 @@
 import { axiosApi } from '@/shared/api';
 
-import type { ProductsResponseDTO } from './products.types';
+import type { ProductsQueryParams, ProductsResponseDTO } from './products.types';
 
-export const getProductsRequest = async () => {
-  const res = await axiosApi.get<ProductsResponseDTO>('/products');
+export const getProductsRequest = async (params: ProductsQueryParams) => {
+  const res = await axiosApi.get<ProductsResponseDTO>('/products', { params });
 
   return res;
 };

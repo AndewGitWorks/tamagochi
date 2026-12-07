@@ -9,6 +9,7 @@ import { HomePage } from '@/pages/home-page';
 
 import { store } from '@/store/store';
 import { restoreSession } from '@/features/auth/store/authThunk';
+import { CatalogPage } from '@/pages/catalog-page';
 
 export const router = createBrowserRouter([
   {
@@ -25,7 +26,7 @@ export const router = createBrowserRouter([
         Component: AppLayout,
         children: [
           { index: true, Component: HomePage },
-          { path: 'catalog', element: null },
+          { path: 'catalog', Component: CatalogPage },
           { path: 'about-us', element: null },
           { path: 'contacts', element: null },
           { path: 'news', element: null },

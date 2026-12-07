@@ -8,6 +8,7 @@
 .footerInner {
   width: 100%;
   max-width: var(--container-width);
+  overflow: hidden;
   height: 100%;
   margin: 0 auto;
   padding: 43px 0 17px;

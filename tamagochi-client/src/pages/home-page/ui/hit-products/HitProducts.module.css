@@ -45,14 +45,15 @@
 
 .sliderTrack {
   display: flex;
-  gap: 10px;
+  gap: 18px;
 
   overflow-x: auto;
   scrollbar-width: none;
 }
 
 .productSlide {
-  flex-shrink: 0;
+  flex: 0 0 calc((100% - 72px) / 4);
+  min-width: 0;
   scroll-snap-align: start;
 }
 

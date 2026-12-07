@@ -1,0 +1,19 @@
+.catalogPage {
+  display: flex;
+  flex-direction: column;
+  gap: 90px;
+  margin-top: 40px;
+  padding-bottom: 90px;
+}
+
+.catalogPageHeader {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pageTitle {
+  font-size: 64px;
+  letter-spacing: var(--letter-spacing-small);
+}

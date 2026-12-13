@@ -1,0 +1,1 @@
+export { ProductInfoPage } from './ProductInfoPage';

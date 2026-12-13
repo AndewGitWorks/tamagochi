@@ -1,5 +1,4 @@
 .sectionTitle {
-  width: 400px;
   height: 72px;
   padding: 10px;
 
@@ -27,7 +26,7 @@
   font-size: 32px;
   font-weight: 700;
   line-height: 1;
-  text-shadow: 1px 1px 0 var(--color-pink);
+  text-shadow: 3px 3px 0 var(--color-pink);
 }
 
 .title {

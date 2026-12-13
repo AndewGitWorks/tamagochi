@@ -37,6 +37,5 @@
   font-size: 20px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: var(--letter-spacing);
   color: var(--text-color-light);
 }

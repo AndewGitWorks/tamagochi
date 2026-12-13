@@ -54,7 +54,7 @@
   font-size: 18px;
   font-weight: 700;
   line-height: 1;
-  text-shadow: 1px 1px 0 var(--color-pink);
+  text-shadow: 3px 3px 0 var(--color-pink);
 }
 
 .productHitBadge {
@@ -70,6 +70,14 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
+}
+
+.productLink {
+  transition: color 0.2s ease;
+}
+
+.productLink:hover {
+  color: var(--color-pink);
 }
 
 .productSeries {

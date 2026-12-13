@@ -8,3 +8,4 @@ export { default as ArrowLeftIcon } from './arrow-left.svg?react';
 export { default as CatalogIcon } from './catalog-icon.svg?react';
 export { default as SearchIcon } from './search-icon.svg?react';
 export { default as ClearIcon } from './clear.svg?react';
+export { default as AccordionArrow } from './accordion-arrow.svg?react';

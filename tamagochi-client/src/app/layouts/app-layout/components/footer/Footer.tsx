@@ -10,10 +10,7 @@ const catalogLinks = [
   { label: 'Paradise', path: '/catalog' },
 ];
 
-const aboutLinks = [
-  { label: 'Партнёрам', path: '/partners' },
-  { label: 'Галерея', path: '/gallery' },
-];
+const aboutLinks = [{ label: 'Партнёрам', path: '/partners' }];
 
 type FooterColumnProps = {
   links: typeof catalogLinks;

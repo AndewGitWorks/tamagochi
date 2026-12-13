@@ -17,6 +17,7 @@ export const CatalogList = ({ products }: CatalogListProps) => {
           {products.map((product) => (
             <li key={product.id} className={styles.listItem}>
               <ProductCard
+                productId={product.id}
                 image={pinkTreasureJewelImage}
                 name={product.title}
                 price={product.price}

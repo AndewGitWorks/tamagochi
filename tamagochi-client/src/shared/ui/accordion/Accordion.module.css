@@ -1,0 +1,54 @@
+.accordionWrapper {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+.accordionItem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  font-size: 26px;
+  border-bottom: 5px solid var(--color-white);
+  padding-bottom: 15px;
+}
+
+.accordionBtn {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.accordionBtn:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+.accordionTitle {
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-small);
+}
+
+.accordionArrow {
+  transition: transform 0.2s ease;
+  width: 24px;
+  height: 24px;
+}
+
+.accordionArrow.expanded {
+  transform: rotate(90deg);
+}
+
+.accordionArrow.collapsed {
+  transform: rotate(0deg);
+}
+
+.itemDescription {
+  font-size: 18px;
+  letter-spacing: var(--letter-spacing-small);
+}

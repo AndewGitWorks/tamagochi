@@ -27,13 +27,9 @@ const catalogItems = [
 
 export const CatalogPreview = () => {
   return (
-    <section className={styles.catalogPreview} aria-labelledby="catalog-preview-title">
+    <section className={styles.catalogPreview}>
       <div className={styles.catalogHeader}>
-        <SectionTitle
-          id="catalog-preview-title"
-          leading={<CatalogIcon className={styles.catalogIcon} />}
-          title="Каталог"
-        />
+        <SectionTitle leading={<CatalogIcon className={styles.catalogIcon} />} title="Каталог" />
         <LinkButton className={styles.catalogButton} to="/catalog">
           Перейти в каталог
         </LinkButton>

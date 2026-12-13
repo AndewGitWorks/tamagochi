@@ -10,6 +10,7 @@ import { HomePage } from '@/pages/home-page';
 import { store } from '@/store/store';
 import { restoreSession } from '@/features/auth/store/authThunk';
 import { CatalogPage } from '@/pages/catalog-page';
+import { ProductInfoPage } from '@/pages/product-info-page';
 
 export const router = createBrowserRouter([
   {
@@ -31,8 +32,9 @@ export const router = createBrowserRouter([
           { path: 'contacts', element: null },
           { path: 'news', element: null },
           { path: 'partners', element: null },
-          { path: 'gallery', element: null },
           { path: 'privacy-policy', element: null },
+
+          { path: 'products/:productId', Component: ProductInfoPage },
 
           {
             Component: ProtectedRoute,

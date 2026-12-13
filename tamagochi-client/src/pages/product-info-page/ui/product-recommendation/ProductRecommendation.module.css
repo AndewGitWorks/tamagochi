@@ -1,0 +1,10 @@
+.recommendation {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+}

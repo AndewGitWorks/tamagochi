@@ -1,0 +1,101 @@
+.productDetailsCard {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.cardImage {
+  width: 100%;
+  border-radius: 20px;
+}
+
+.productDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.productHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.productTitle {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.hitBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: normal;
+
+  border-radius: var(--border-radius-xs);
+  color: var(--color-white);
+  background-color: var(--color-background);
+  text-shadow: 3px 3px 0 var(--color-pink);
+}
+
+.productSeries,
+.productBio {
+  font-size: 20px;
+}
+
+.productBio {
+  border-bottom: 5px solid var(--color-white);
+  padding-bottom: 15px;
+}
+
+.descriptionText {
+  font-size: 20px;
+}
+
+.specsList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.specsItem {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.specValue {
+  text-transform: capitalize;
+}
+
+.detailsCardFooter {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-top: auto;
+}
+
+.productActions {
+  display: flex;
+  gap: 15px;
+  flex: 1;
+}
+
+.addCartBtn {
+  flex: 1;
+  height: 60px;
+}
+
+.productPrice {
+  font-size: 32px;
+  font-weight: 700;
+
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding-right: 60px;
+}

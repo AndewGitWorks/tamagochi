@@ -7,3 +7,5 @@ export { LinkButton } from './link-button';
 export { SectionTitle } from './section-title';
 export { AnimatedLogo } from './animated-logo';
 export { Loader } from './loader';
+export { Accordion } from './accordion';
+export { Divider } from './divider';

@@ -5,7 +5,9 @@ export type ProductDTO = {
   seria_title: string;
   bio: string;
   description: string;
-  specifications: unknown;
+  specifications: {
+    color: string;
+  };
 };
 
 export type ProductsResponseDTO = ProductDTO[];

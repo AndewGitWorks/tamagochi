@@ -6,10 +6,12 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   title: string;
 };
 
-export const Button = ({ title, ...props }: ButtonProps) => {
+export const Button = ({ title, className, ...props }: ButtonProps) => {
   return (
     <>
-      <button className={styles.button} {...props}>
+      <button
+        {...props}
+        className={[styles.button, className].filter(Boolean).join(' ')}>
         <span className={styles.buttonTitle}>{title}</span>
       </button>
     </>

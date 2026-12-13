@@ -1,18 +1,22 @@
 import { BasketIcon, HeartIcon } from '@/assets/icons';
 import styles from './ProductCard.module.css';
+import { Link } from 'react-router';
 
 type ProductCardProps = {
+  productId: number;
   image: string;
   name: string;
   price: string;
   series: string;
 };
 
-export const ProductCard = ({ image, name, price, series }: ProductCardProps) => {
+export const ProductCard = ({ productId, image, name, price, series }: ProductCardProps) => {
   return (
     <div className={styles.productCard}>
       <div className={styles.productMedia}>
-        <img className={styles.productImage} src={image} alt={name} draggable="false" />
+        <Link to={`/products/${productId}`}>
+          <img className={styles.productImage} src={image} alt={name} draggable="false" />
+        </Link>
         <button
           className={styles.favoriteButton}
           type="button"
@@ -23,8 +27,10 @@ export const ProductCard = ({ image, name, price, series }: ProductCardProps) =>
       </div>
 
       <div className={styles.productDescription}>
-        <p className={styles.productSeries}>Серия: {series}</p>
-        <h3 className={styles.productName}>“{name}”</h3>
+        <Link to={`/products/${productId}`} className={styles.productLink}>
+          <p className={styles.productSeries}>Серия: {series}</p>
+          <h3 className={styles.productName}>“{name}”</h3>
+        </Link>
       </div>
 
       <div className={styles.productActions}>

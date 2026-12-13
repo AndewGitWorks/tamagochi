@@ -1,7 +1,7 @@
 import { useProducts } from '@/features/products/hooks/useProducts';
-import { ProductsSlider } from '@/features/products/ui';
 
 import styles from './ProductRecommendation.module.css';
+import { ProductsSlider } from '../products-slider';
 
 type ProductRecommandationProps = {
   series: string;

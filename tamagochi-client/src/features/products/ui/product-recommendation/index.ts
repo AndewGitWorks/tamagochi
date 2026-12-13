@@ -1,0 +1,1 @@
+export { ProductRecommendation } from './ProductRecommendation';

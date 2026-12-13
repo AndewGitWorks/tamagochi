@@ -1,7 +1,6 @@
-import { useProducts } from '@/features/products/hooks/useProducts';
+import { ProductsSlider, useProducts } from '@/entities/product';
 
 import styles from './HitProducts.module.css';
-import { ProductsSlider } from '@/features/products/ui';
 
 export const HitProducts = () => {
   const { products } = useProducts();

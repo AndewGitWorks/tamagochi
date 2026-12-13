@@ -1,7 +1,7 @@
-import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
-import svgr from 'vite-plugin-svgr';
 import { resolve } from 'path';
+import svgr from 'vite-plugin-svgr';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [react(), svgr()],
@@ -15,7 +15,7 @@ export default defineConfig({
       reporter: ['text', 'json', 'html'],
       include: ['src/**/*'],
       exclude: [
-        'src/main.tsx',
+        'src/app/entrypoint/main.tsx',
         'src/setupTests.ts',
         '**/*.d.ts',
         '**/*.test.tsx',

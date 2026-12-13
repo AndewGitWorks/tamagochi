@@ -1,12 +1,12 @@
 import { Link } from 'react-router';
 
-import { LinkButton } from '@/shared/ui';
-import { PromoBanner } from './PromoBanner';
-
 import connectionBannerImage from '@/assets/images/left-small-bg.png';
-import saleBannerImage from '@/assets/images/top-right-small-bg.png';
 import tamagotchiImage from '@/assets/images/picmix.com_2526098.gif';
+import saleBannerImage from '@/assets/images/top-right-small-bg.png';
+import { LinkButton } from '@/shared/ui';
+
 import styles from './Hero.module.css';
+import { PromoBanner } from './PromoBanner';
 
 const collections = ['PARADISE', 'CONNECTION', 'ORIGINAL'];
 

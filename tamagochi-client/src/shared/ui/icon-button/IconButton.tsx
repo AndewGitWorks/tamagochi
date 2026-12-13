@@ -1,7 +1,7 @@
-import { NavLink } from 'react-router';
-
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import type { NavLinkProps } from 'react-router';
+
+import { NavLink } from 'react-router';
 
 import styles from './IconButton.module.css';
 

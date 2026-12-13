@@ -1,14 +1,17 @@
 import axios, { type AxiosRequestConfig } from 'axios';
 
-import { setUnauthenticated } from '@/features/auth/store';
-import { store } from '@/store/store';
-
 import { tokenStorage } from '../utils/tokenStorage';
 
 const AUTH_ENDPOINTS = ['/login', '/register', '/refresh', '/logout'];
 
 type AccessTokenResponse = {
   access_token: string;
+};
+
+let onUnauthorizedHandler: (() => void) | null = null;
+
+export const setUnauthorizedHandler = (handler: () => void) => {
+  onUnauthorizedHandler = handler;
 };
 
 export const createAxiosApiClient = (baseURL: string) => {
@@ -86,7 +89,11 @@ export const createAxiosApiClient = (baseURL: string) => {
           processQueue(refreshError, null);
 
           tokenStorage.clearAccessToken();
-          store.dispatch(setUnauthenticated());
+
+          if (onUnauthorizedHandler) {
+            onUnauthorizedHandler();
+          }
+
           return Promise.reject(refreshError);
         } finally {
           isRefreshing = false;

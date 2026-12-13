@@ -1,4 +1,5 @@
 import tamagotchiImage from '@/assets/images/picmix.com_2526098.gif';
+
 import styles from './Loader.module.css';
 
 export const Loader = () => {

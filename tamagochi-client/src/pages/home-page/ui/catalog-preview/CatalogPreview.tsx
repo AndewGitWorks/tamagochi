@@ -1,10 +1,10 @@
-import { LinkButton, SectionTitle } from '@/shared/ui';
-import { CatalogCard } from './CatalogCard';
-
 import { CatalogIcon } from '@/assets/icons';
 import connectionImage from '@/assets/images/catalog-connection.png';
 import originalImage from '@/assets/images/catalog-original.png';
 import paradiseImage from '@/assets/images/catalog-paradise.png';
+import { LinkButton, SectionTitle } from '@/shared/ui';
+
+import { CatalogCard } from './CatalogCard';
 import styles from './CatalogPreview.module.css';
 
 const catalogItems = [

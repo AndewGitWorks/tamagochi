@@ -1,6 +1,5 @@
-import { CatalogPreview, Hero, HitProducts } from './ui';
-
 import styles from './HomePage.module.css';
+import { CatalogPreview, Hero, HitProducts } from './ui';
 
 export const HomePage = () => {
   return (

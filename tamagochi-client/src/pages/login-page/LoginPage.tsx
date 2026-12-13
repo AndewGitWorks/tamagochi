@@ -1,4 +1,4 @@
-import { AuthLayout, AuthSwitch, LoginForm } from '@/features/auth/ui';
+import { AuthLayout, AuthSwitch, LoginForm } from '@/features/auth';
 
 import styles from './LoginPage.module.css';
 

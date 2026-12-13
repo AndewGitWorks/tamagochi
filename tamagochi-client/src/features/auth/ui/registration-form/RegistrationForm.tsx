@@ -3,17 +3,16 @@ import axios from 'axios';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
+import { useAppDispatch } from '@/shared/store/hooks';
 import { Button, Checkbox, PasswordField, TextField } from '@/shared/ui';
-
-import { useAppDispatch } from '@/store/hooks';
-
-import { registrationRequest } from '../../services';
-
-import { setAuthenticated } from '../../store';
-
 import { tokenStorage } from '@/shared/utils/tokenStorage';
-import { registrationSchema, type RegistrationFields } from '../../utils/RegistrationValidationSchema';
 
+import { registrationRequest } from '../../services/authService';
+import { setAuthenticated } from '../../store/authSlice';
+import {
+  registrationSchema,
+  type RegistrationFields,
+} from '../../utils/registrationValidationSchema';
 import styles from './RegistrationForm.module.css';
 
 export const RegistrationForm = () => {

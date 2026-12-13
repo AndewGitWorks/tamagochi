@@ -1,8 +1,8 @@
 import { NavLink } from 'react-router';
 
+import { BasketIcon, HeartIcon, ProfileIcon } from '@/assets/icons';
 import { AnimatedLogo, IconButton } from '@/shared/ui';
 
-import { BasketIcon, HeartIcon, ProfileIcon } from '@/assets/icons';
 import styles from './Header.module.css';
 
 const menuItems = [
@@ -14,7 +14,7 @@ const menuItems = [
 
 const actionItems = [
   { path: '/profile', label: 'Профиль', Icon: ProfileIcon },
-  { path: '/favorites', label: 'Избранное', Icon: HeartIcon },
+  { path: '/favourites', label: 'Избранное', Icon: HeartIcon },
   { path: '/cart', label: 'Корзина', Icon: BasketIcon },
 ];
 

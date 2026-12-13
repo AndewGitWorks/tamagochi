@@ -1,0 +1,20 @@
+.productList {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.listWrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  width: 100%;
+}
+
+.listItem {
+  min-width: 0;
+}
+
+.emptyMessage {
+  font-size: 36px;
+}

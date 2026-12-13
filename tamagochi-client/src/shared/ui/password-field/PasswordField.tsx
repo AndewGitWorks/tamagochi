@@ -1,8 +1,8 @@
 import { useState, type InputHTMLAttributes } from 'react';
 
+import { EyeClosedIcon, EyeOpenIcon } from '@/assets/icons';
 import { TextField } from '@/shared/ui/text-field';
 
-import { EyeClosedIcon, EyeOpenIcon } from '@/assets/icons';
 import styles from './PasswordField.module.css';
 
 type PasswordFieldProps = InputHTMLAttributes<HTMLInputElement> & {

@@ -1,6 +1,6 @@
+import { ClearIcon, SearchIcon } from '@/assets/icons';
 import { TextField } from '@/shared/ui';
 
-import { ClearIcon, SearchIcon } from '@/assets/icons';
 import styles from './CatalogSearch.module.css';
 
 type CatalogSearchProps = {

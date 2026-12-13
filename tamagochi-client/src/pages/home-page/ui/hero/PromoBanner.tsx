@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 
 import { ArrowLeftIcon } from '@/assets/icons';
+
 import styles from './Hero.module.css';
 
 type PromoBannerProps = {

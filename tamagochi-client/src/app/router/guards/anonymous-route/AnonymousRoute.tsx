@@ -1,6 +1,6 @@
 import { Navigate, Outlet } from 'react-router';
 
-import { useAppSelector } from '@/store/hooks';
+import { useAppSelector } from '@/shared/store/hooks';
 
 export const AnonymousRoute = () => {
   const userStatus = useAppSelector((state) => state.auth.authStatus);

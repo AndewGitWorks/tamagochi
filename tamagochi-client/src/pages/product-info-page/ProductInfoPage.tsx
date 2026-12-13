@@ -1,9 +1,10 @@
-import { useProduct } from '@/features/products/hooks/useProduct';
 import { useParams } from 'react-router';
 
-import styles from './ProductInfoPage.module.css';
+import { ProductDetailsCard, useProduct } from '@/entities/product';
 import { Divider, Loader } from '@/shared/ui';
-import { ProductDetailsCard, ProductRecommendation } from '@/features/products/ui';
+
+import styles from './ProductInfoPage.module.css';
+import { ProductRecommendation } from './ui/product-recommendation';
 
 export const ProductInfoPage = () => {
   const { productId } = useParams();

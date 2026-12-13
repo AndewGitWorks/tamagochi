@@ -3,17 +3,13 @@ import axios from 'axios';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
+import { useAppDispatch } from '@/shared/store/hooks';
 import { Button, Checkbox, PasswordField, TextField } from '@/shared/ui';
-
-import { useAppDispatch } from '@/store/hooks';
-
-import { loginRequest } from '../../services';
-
-import { setAuthenticated } from '../../store';
-
 import { tokenStorage } from '@/shared/utils/tokenStorage';
-import { loginSchema, type LoginFields } from '../../utils/LoginValidationSchema';
 
+import { loginRequest } from '../../services/authService';
+import { setAuthenticated } from '../../store/authSlice';
+import { loginSchema, type LoginFields } from '../../utils/loginValidationSchema';
 import styles from './LoginForm.module.css';
 
 export const LoginForm = () => {

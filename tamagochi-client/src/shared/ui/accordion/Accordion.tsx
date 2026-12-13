@@ -1,8 +1,9 @@
+import clsx from 'clsx';
 import { useState, type ReactNode } from 'react';
 
-import styles from './Accordion.module.css';
-import clsx from 'clsx';
 import { AccordionArrow } from '@/assets/icons';
+
+import styles from './Accordion.module.css';
 
 type AccordionItem = {
   title: string;

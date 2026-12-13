@@ -1,11 +1,9 @@
 import { useState } from 'react';
 
-import { CatalogList } from './ui/catalog-list/CatalogList';
-import { CatalogSearch } from './ui/catalog-search/CatalogSearch';
-
-import { useProducts } from '@/features/products/hooks/useProducts';
+import { ProductList, useProducts } from '@/entities/product';
 
 import styles from './CatalogPage.module.css';
+import { CatalogSearch } from './ui/catalog-search/CatalogSearch';
 
 export const CatalogPage = () => {
   const { products } = useProducts();
@@ -18,12 +16,15 @@ export const CatalogPage = () => {
   );
 
   return (
-    <div className={styles.catalogPage}>
+    <section className={styles.catalogPage}>
       <div className={styles.catalogPageHeader}>
         <h2 className={styles.pageTitle}>Каталог</h2>
         <CatalogSearch onChange={setSearchValue} value={searchValue} />
       </div>
-      <CatalogList products={filteredProducts} />
-    </div>
+      <ProductList
+        products={filteredProducts}
+        emptyMessage="По вашему запросу ничего не найдено :("
+      />
+    </section>
   );
 };

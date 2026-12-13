@@ -1,4 +1,4 @@
-import { AuthLayout, AuthSwitch, RegistrationForm } from '@/features/auth/ui';
+import { AuthLayout, AuthSwitch, RegistrationForm } from '@/features/auth';
 
 import styles from './RegistrationPage.module.css';
 

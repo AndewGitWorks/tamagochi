@@ -24,7 +24,7 @@ export const AppLayout = () => {
     <div className={styles.layout}>
       <div className={styles.pageContainer}>
         <Header />
-        <main>
+        <main className={styles.main}>
           <Outlet />
           <ScrollRestoration />
         </main>

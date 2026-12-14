@@ -6,6 +6,7 @@ import { CatalogPage } from '@/pages/catalog-page';
 import { FavouritesPage } from '@/pages/favourites-page';
 import { HomePage } from '@/pages/home-page';
 import { LoginPage } from '@/pages/login-page';
+import { NotFoundPage } from '@/pages/not-found-page';
 import { ProductInfoPage } from '@/pages/product-info-page';
 import { RegistrationPage } from '@/pages/registration-page';
 import { Loader } from '@/shared/ui';
@@ -45,6 +46,9 @@ export const router = createBrowserRouter([
               { path: 'cart', element: null },
             ],
           },
+
+          { path: '404', Component: NotFoundPage },
+          { path: '*', Component: NotFoundPage },
         ],
       },
       {

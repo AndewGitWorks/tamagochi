@@ -1,0 +1,48 @@
+.notFoundPage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  gap: 32px;
+  flex: 1;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.code {
+  font-size: min(12vw, 120px);
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing);
+  text-shadow: 3px 3px 0 var(--color-pink);
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing);
+}
+
+.subtitle {
+  font-size: 18px;
+  color: var(--color-surface-muted);
+}
+
+.imageWrapper {
+  max-width: 640px;
+  border-radius: var(--border-radius-big);
+  overflow: hidden;
+  border: 3px solid var(--color-purple);
+  box-shadow: 6px 6px 0 var(--color-purple-shadow);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}

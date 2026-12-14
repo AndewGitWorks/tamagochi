@@ -1,8 +1,8 @@
 import { Link } from 'react-router';
 
-import connectionBannerImage from '@/assets/images/left-small-bg.png';
-import tamagotchiImage from '@/assets/images/picmix.com_2526098.gif';
-import saleBannerImage from '@/assets/images/top-right-small-bg.png';
+import connectionBannerImage from '@/assets/images/left-small-bg.webp';
+import tamagotchiImage from '@/assets/images/picmix.com_2526098.webp';
+import saleBannerImage from '@/assets/images/top-right-small-bg.webp';
 import { LinkButton } from '@/shared/ui';
 
 import styles from './Hero.module.css';

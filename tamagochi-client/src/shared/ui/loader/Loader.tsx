@@ -1,4 +1,4 @@
-import tamagotchiImage from '@/assets/images/picmix.com_2526098.gif';
+import tamagotchiImage from '@/assets/images/picmix.com_2526098.webp';
 
 import styles from './Loader.module.css';
 

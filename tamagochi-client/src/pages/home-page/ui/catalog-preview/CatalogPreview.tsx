@@ -1,7 +1,7 @@
 import { CatalogIcon } from '@/assets/icons';
-import connectionImage from '@/assets/images/catalog-connection.png';
-import originalImage from '@/assets/images/catalog-original.png';
-import paradiseImage from '@/assets/images/catalog-paradise.png';
+import connectionImage from '@/assets/images/catalog-connection.webp';
+import originalImage from '@/assets/images/catalog-original.webp';
+import paradiseImage from '@/assets/images/catalog-paradise.webp';
 import { LinkButton, SectionTitle } from '@/shared/ui';
 
 import { CatalogCard } from './CatalogCard';

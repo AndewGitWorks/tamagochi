@@ -1,4 +1,4 @@
-import pinkTreasureJewelImage from '@/assets/images/pink-treasure-jewel.png';
+import pinkTreasureJewelImage from '@/assets/images/pink-treasure-jewel.webp';
 
 import type { ProductDTO } from '../../services/products.types';
 

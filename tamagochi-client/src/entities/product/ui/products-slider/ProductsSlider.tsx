@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 
 import { ArrowLeftIcon } from '@/assets/icons';
-import pinkTreasureJewelImage from '@/assets/images/pink-treasure-jewel.png';
+import pinkTreasureJewelImage from '@/assets/images/pink-treasure-jewel.webp';
 import { SectionTitle } from '@/shared/ui';
 
 import type { ProductDTO } from '../../services/products.types';

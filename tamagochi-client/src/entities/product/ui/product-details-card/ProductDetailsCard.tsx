@@ -1,5 +1,5 @@
 import { HeartIcon } from '@/assets/icons';
-import pinkTreasureJewelImage from '@/assets/images/pink-treasure-jewel.png';
+import pinkTreasureJewelImage from '@/assets/images/pink-treasure-jewel.webp';
 import { Accordion, Button, IconButton } from '@/shared/ui';
 
 import type { ProductDTO } from '../../services/products.types';

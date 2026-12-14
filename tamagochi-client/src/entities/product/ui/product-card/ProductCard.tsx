@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 
-import { BasketIcon, HeartIcon } from '@/assets/icons';
+import { BasketIcon } from '@/assets/icons';
+import { FavouriteButton } from '@/features/favourites';
 
 import styles from './ProductCard.module.css';
 
@@ -19,12 +20,7 @@ export const ProductCard = ({ productId, image, name, price, series }: ProductCa
         <Link to={`/products/${productId}`}>
           <img className={styles.productImage} src={image} alt={name} draggable="false" />
         </Link>
-        <button
-          className={styles.favoriteButton}
-          type="button"
-          aria-label={`Добавить ${name} в избранное`}>
-          <HeartIcon />
-        </button>
+        <FavouriteButton productId={productId} productName={name} />
         <span className={`${styles.hitBadge} ${styles.productHitBadge}`}>HIT</span>
       </div>
 

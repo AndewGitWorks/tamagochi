@@ -19,30 +19,6 @@
   user-select: none;
 }
 
-.favoriteButton {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-
-  width: 30px;
-  height: 30px;
-  padding: 0;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  border: none;
-  color: var(--color-pink);
-  background: transparent;
-  cursor: pointer;
-}
-
-.favoriteButton svg {
-  width: 30px;
-  height: 30px;
-}
-
 .hitBadge {
   display: inline-flex;
   align-items: center;
@@ -137,7 +113,6 @@
   cursor: pointer;
 }
 
-.favoriteButton,
 .cartButton {
   transition:
     opacity 0.2s ease,
@@ -145,17 +120,12 @@
 }
 
 @media (hover: hover) {
-  .favoriteButton:hover,
   .cartButton:hover {
     opacity: 0.8;
   }
 }
 
-.favoriteButton:active {
-  transform: translateY(2px);
-}
 
-.favoriteButton:focus-visible,
 .cartButton:focus-visible {
   outline: 3px solid var(--color-pink);
   outline-offset: 3px;

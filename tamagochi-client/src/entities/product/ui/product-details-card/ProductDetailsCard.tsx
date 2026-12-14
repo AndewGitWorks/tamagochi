@@ -1,6 +1,6 @@
-import { HeartIcon } from '@/assets/icons';
 import pinkTreasureJewelImage from '@/assets/images/pink-treasure-jewel.webp';
-import { Accordion, Button, IconButton } from '@/shared/ui';
+import { FavouriteButton } from '@/features/favourites';
+import { Accordion, Button } from '@/shared/ui';
 
 import type { ProductDTO } from '../../services/products.types';
 
@@ -50,9 +50,7 @@ export const ProductDetailsCard = ({ product }: ProductDetailsCardProps) => {
         <div className={styles.detailsCardFooter}>
           <div className={styles.productActions}>
             <Button title="Добавить в корзину" className={styles.addCartBtn} />
-            <IconButton label="Добавить в избранное">
-              <HeartIcon />
-            </IconButton>
+            <FavouriteButton variant="details" productId={product.id} productName={product.title} />
           </div>
           <span className={styles.productPrice}>{Math.round(Number(product.price ?? 0))} ₽</span>
         </div>

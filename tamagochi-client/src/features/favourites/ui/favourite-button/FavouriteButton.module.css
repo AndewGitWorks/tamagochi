@@ -1,0 +1,60 @@
+.favouriteButton {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+
+  width: 30px;
+  height: 30px;
+  padding: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  color: var(--color-pink);
+  background: transparent;
+  cursor: pointer;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.favouriteButton svg {
+  width: 30px;
+  height: 30px;
+}
+
+.favouriteButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.favouriteButton.active path {
+  fill: var(--color-pink);
+}
+
+.favouriteIconButton.active {
+  background-color: var(--color-pink-light);
+  box-shadow: 4px 5px var(--color-pink);
+}
+
+@media (hover: hover) {
+  .favouriteButton:hover {
+    opacity: 0.8;
+  }
+
+  .favouriteIconButton.active:hover:not(:disabled) {
+    box-shadow: 3px 4px var(--color-pink);
+  }
+}
+
+.favouriteButton:active {
+  transform: translateY(2px);
+}
+
+.favouriteButton:focus-visible {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 3px;
+}

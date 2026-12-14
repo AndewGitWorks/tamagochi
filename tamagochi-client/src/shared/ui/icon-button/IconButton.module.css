@@ -42,7 +42,7 @@
     box-shadow: 3px 4px var(--color-box-shadow-green);
   }
 
-  .iconButtonActive:hover {
+  .iconButtonActive:hover:not(:disabled) {
     box-shadow: 3px 4px var(--color-pink);
   }
 }

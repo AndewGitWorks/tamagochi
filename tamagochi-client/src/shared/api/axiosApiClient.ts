@@ -118,5 +118,9 @@ export const createAxiosApiClient = (baseURL: string) => {
       const response = await client.put<T>(url, data, config);
       return response.data;
     },
+    delete: async <T>(url: string) => {
+      const response = await client.delete<T>(url);
+      return response.data;
+    },
   };
 };

@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router';
 import { store } from '@/app/store/store';
 import { restoreSession } from '@/features/auth';
 import { CatalogPage } from '@/pages/catalog-page';
+import { FavouritesPage } from '@/pages/favourites-page';
 import { HomePage } from '@/pages/home-page';
 import { LoginPage } from '@/pages/login-page';
 import { ProductInfoPage } from '@/pages/product-info-page';
@@ -40,7 +41,7 @@ export const router = createBrowserRouter([
             Component: ProtectedRoute,
             children: [
               { path: 'profile', element: null },
-              { path: 'favourites', element: null },
+              { path: 'favourites', Component: FavouritesPage },
               { path: 'cart', element: null },
             ],
           },

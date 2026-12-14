@@ -1,0 +1,17 @@
+.favouritesPage {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 30px;
+  padding-bottom: 90px;
+}
+
+.favouritesPageHeader {
+  display: flex;
+  align-items: center;
+}
+
+.pageTitle {
+  font-size: 64px;
+  letter-spacing: var(--letter-spacing-small);
+}

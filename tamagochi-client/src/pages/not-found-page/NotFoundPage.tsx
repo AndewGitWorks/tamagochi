@@ -1,7 +1,5 @@
-import { Link } from 'react-router';
-
 import tamagotchisImage from '@/assets/images/tamagotchis.webp';
-import { Button } from '@/shared/ui';
+import { LinkButton } from '@/shared/ui';
 
 import styles from './NotFoundPage.module.css';
 
@@ -21,12 +19,12 @@ export const NotFoundPage = () => {
       </div>
 
       <div className={styles.actions}>
-        <Link to="/">
-          <Button title="На главную" />
-        </Link>
-        <Link to="/catalog">
-          <Button title="В каталог" />
-        </Link>
+        <LinkButton to="/">
+          <span>На главную</span>
+        </LinkButton>
+        <LinkButton to="/catalog">
+          <span>В каталог</span>
+        </LinkButton>
       </div>
     </section>
   );

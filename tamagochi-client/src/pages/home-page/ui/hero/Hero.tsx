@@ -12,7 +12,7 @@ const collections = ['PARADISE', 'CONNECTION', 'ORIGINAL'];
 
 export const Hero = () => {
   return (
-    <section className={styles.heroSection} aria-labelledby="hero-title">
+    <section aria-labelledby="hero-title">
       <div className={styles.hero}>
         <h1 className={styles.heroTitle} id="hero-title">
           Tamagotchi “Paradise”
@@ -48,8 +48,8 @@ export const Hero = () => {
         <div className={styles.descriptionCard}>
           <h2 className={styles.descriptionTitle}>Новая серия игрушек — “Paradise”</h2>
           <p className={styles.descriptionText}>
-            Концепция миниатюрной планеты-питомника, в которой можно исследовать мир на
-            разных уровнях с помощью системы зума и выращивать уникальных персонажей.
+            Концепция миниатюрной планеты-питомника, в которой можно исследовать мир на разных
+            уровнях с помощью системы зума и выращивать уникальных персонажей.
           </p>
           <LinkButton className={styles.catalogLink} to="/catalog">
             Перейти в каталог

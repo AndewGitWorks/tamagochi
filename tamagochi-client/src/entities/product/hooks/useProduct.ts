@@ -11,8 +11,10 @@ export const useProduct = (productId: number) => {
   const [product, setProduct] = useState<ProductDTO | null>(null);
   const [status, setStatus] = useState<ProductStatus>('idle');
 
+  const isValidId = Number.isInteger(productId) && productId > 0;
+
   useEffect(() => {
-    if (!productId) return;
+    if (!isValidId) return;
 
     const controller = new AbortController();
 
@@ -25,10 +27,8 @@ export const useProduct = (productId: number) => {
         setProduct(productInfo);
         setStatus('succeeded');
       } catch (err: unknown) {
-        if (axios.isCancel(err)) {
-          console.error('Fetch aborted by user action (browser stop button, closing tab, etc.)');
-          return;
-        }
+        if (axios.isCancel(err)) return;
+
         console.error(err);
         setStatus('failed');
       }
@@ -39,7 +39,7 @@ export const useProduct = (productId: number) => {
     return () => {
       controller.abort();
     };
-  }, [productId]);
+  }, [productId, isValidId]);
 
-  return { product, status };
+  return { product: isValidId ? product : null, status: isValidId ? status : 'failed' };
 };

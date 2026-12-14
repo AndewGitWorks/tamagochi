@@ -1,4 +1,4 @@
-import { useParams } from 'react-router';
+import { Navigate, useParams } from 'react-router';
 
 import { ProductDetailsCard, useProduct } from '@/entities/product';
 import { Divider, Loader } from '@/shared/ui';
@@ -8,22 +8,16 @@ import { ProductRecommendation } from './ui/product-recommendation';
 
 export const ProductInfoPage = () => {
   const { productId } = useParams();
+
   const numericId = Number(productId);
   const { product, status } = useProduct(numericId);
-
-  // TODO:
-  // реализовать страницу 404 notFoundPage.
-  // чуть позднее сделать реализацию скелетенов (либу подтянуть какую-то)
-
-  // Реализовать страницу NotFoundPage при редиректе, если productId при Number(productId) === Number(undefined) === NaN, то редирект на 404-page-not-found
 
   if (status === 'loading' || status === 'idle') {
     return <Loader />;
   }
 
-  if (isNaN(numericId) || status === 'failed' || !product) {
-    // TODO: сделать редирект на 404
-    return null;
+  if (!product || status === 'failed') {
+    return <Navigate to="/404" replace />;
   }
 
   return (

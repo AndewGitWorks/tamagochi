@@ -34,7 +34,7 @@ export const RegistrationForm = () => {
       name: data.name,
       surname: data.surname,
       email: data.email,
-      phone_number: data.phone_number,
+      phoneNumber: data.phoneNumber,
       password: data.password,
     };
 
@@ -92,8 +92,8 @@ export const RegistrationForm = () => {
         type="tel"
         placeholder="+79991234567"
         label="Номер телефона"
-        {...register('phone_number')}
-        error={errors.phone_number?.message}
+        {...register('phoneNumber')}
+        error={errors.phoneNumber?.message}
       />
       <PasswordField label="Пароль" {...register('password')} error={errors.password?.message} />
       <PasswordField

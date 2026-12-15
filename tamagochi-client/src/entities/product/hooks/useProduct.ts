@@ -1,14 +1,14 @@
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 
-import type { ProductDTO } from '../services/products.types';
+import type { Product } from '../services/products.types';
 
 import { getProductRequest } from '../services/productsService';
 
 type ProductStatus = 'idle' | 'loading' | 'succeeded' | 'failed';
 
 export const useProduct = (productId: number) => {
-  const [product, setProduct] = useState<ProductDTO | null>(null);
+  const [product, setProduct] = useState<Product | null>(null);
   const [status, setStatus] = useState<ProductStatus>('idle');
 
   const isValidId = Number.isInteger(productId) && productId > 0;

@@ -1,0 +1,15 @@
+import type { Product, ProductDTO } from './products.types';
+
+export const mapProductDto = (dto: ProductDTO): Product => {
+  return {
+    id: dto.id,
+    title: dto.title,
+    price: Number(dto.price),
+    seriesTitle: dto.seria_title,
+    bio: dto.bio,
+    description: dto.description,
+    specifications: {
+      color: dto.specifications?.color ?? null,
+    },
+  };
+};

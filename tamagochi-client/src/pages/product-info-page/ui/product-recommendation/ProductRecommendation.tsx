@@ -11,7 +11,7 @@ export const ProductRecommendation = ({ series, productId }: ProductRecommandati
   const { products } = useProducts();
 
   const filteredProducts = products.filter(
-    (pr) => pr.seria_title === series && pr.id !== productId,
+    (product) => product.seriesTitle === series && product.id !== productId,
   );
 
   if (filteredProducts.length === 0 || !series) return null;

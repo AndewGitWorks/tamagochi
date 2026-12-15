@@ -4,7 +4,7 @@ import { ArrowLeftIcon } from '@/assets/icons';
 import pinkTreasureJewelImage from '@/assets/images/pink-treasure-jewel.webp';
 import { SectionTitle } from '@/shared/ui';
 
-import type { ProductDTO } from '../../services/products.types';
+import type { Product } from '../../services/products.types';
 
 import { ProductCard } from '../product-card';
 import styles from './ProductsSlider.module.css';
@@ -12,7 +12,7 @@ import styles from './ProductsSlider.module.css';
 type SliderProps = {
   leading?: string;
   title: string;
-  products: ProductDTO[];
+  products: Product[];
 };
 
 export const ProductsSlider = ({ leading, title, products }: SliderProps) => {
@@ -73,7 +73,7 @@ export const ProductsSlider = ({ leading, title, products }: SliderProps) => {
               image={pinkTreasureJewelImage}
               name={product.title}
               price={product.price}
-              series={product.seria_title}
+              series={product.seriesTitle}
             />
           </li>
         ))}

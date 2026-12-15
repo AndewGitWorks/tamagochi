@@ -2,12 +2,12 @@ import pinkTreasureJewelImage from '@/assets/images/pink-treasure-jewel.webp';
 import { FavouriteButton } from '@/features/favourites';
 import { Accordion, Button } from '@/shared/ui';
 
-import type { ProductDTO } from '../../services/products.types';
+import type { Product } from '../../services/products.types';
 
 import styles from './ProductDetailsCard.module.css';
 
 type ProductDetailsCardProps = {
-  product: ProductDTO;
+  product: Product;
 };
 
 export const ProductDetailsCard = ({ product }: ProductDetailsCardProps) => {
@@ -22,7 +22,7 @@ export const ProductDetailsCard = ({ product }: ProductDetailsCardProps) => {
         <ul className={styles.specsList}>
           <li className={styles.specsItem}>
             <span className={styles.specLabel}>Коллекция:</span>
-            <span className={styles.specValue}>{product.seria_title}</span>
+            <span className={styles.specValue}>{product.seriesTitle}</span>
           </li>
           <li className={styles.specsItem}>
             <span className={styles.specLabel}>Цвет:</span>
@@ -42,7 +42,7 @@ export const ProductDetailsCard = ({ product }: ProductDetailsCardProps) => {
           <span className={styles.hitBadge}>HIT</span>
         </div>
 
-        <p className={styles.productSeries}>Серия: {product.seria_title}</p>
+        <p className={styles.productSeries}>Серия: {product.seriesTitle}</p>
 
         <p className={styles.productBio}>{product.bio}</p>
 
@@ -52,7 +52,7 @@ export const ProductDetailsCard = ({ product }: ProductDetailsCardProps) => {
             <Button title="Добавить в корзину" className={styles.addCartBtn} />
             <FavouriteButton variant="details" productId={product.id} productName={product.title} />
           </div>
-          <span className={styles.productPrice}>{Math.round(Number(product.price ?? 0))} ₽</span>
+          <span className={styles.productPrice}>{Math.round(product.price)} ₽</span>
         </div>
       </div>
     </div>

@@ -4,17 +4,21 @@ import type {
   LoginRequestDTO,
   LoginResponseDTO,
   RefreshResponseDTO,
-  RegistrationRequestDTO,
+  RegistrationPayload,
   RegistrationResponseDTO,
 } from './auth.types';
+
+import { mapRegistrationToDto } from './auth.mapper';
 
 export const loginRequest = async (credentials: LoginRequestDTO) => {
   const res = await axiosApi.post<LoginResponseDTO>('/login', credentials);
   return res;
 };
 
-export const registrationRequest = async (credentials: RegistrationRequestDTO) => {
-  const res = await axiosApi.post<RegistrationResponseDTO>('/register', credentials);
+export const registrationRequest = async (credentials: RegistrationPayload) => {
+  const dtoData = mapRegistrationToDto(credentials);
+
+  const res = await axiosApi.post<RegistrationResponseDTO>('/register', dtoData);
   return res;
 };
 

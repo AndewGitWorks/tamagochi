@@ -24,7 +24,7 @@ export const ProductInfoPage = () => {
     <div className={styles.productInfoPage}>
       <ProductDetailsCard product={product} />
       <Divider color="var(--color-purple)" />
-      <ProductRecommendation series={product.seria_title} productId={numericId} />
+      <ProductRecommendation series={product.seriesTitle} productId={numericId} />
     </div>
   );
 };

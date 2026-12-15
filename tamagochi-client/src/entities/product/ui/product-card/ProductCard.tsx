@@ -9,7 +9,7 @@ type ProductCardProps = {
   productId: number;
   image: string;
   name: string;
-  price: string;
+  price: number;
   series: string;
 };
 

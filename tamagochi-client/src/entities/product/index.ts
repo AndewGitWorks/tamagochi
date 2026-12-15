@@ -8,4 +8,4 @@ export { useProducts } from './hooks/useProducts';
 
 export { default as productsReducer } from './store/productsSlice';
 
-export type { ProductDTO } from './services/products.types';
+export type { Product } from './services/products.types';

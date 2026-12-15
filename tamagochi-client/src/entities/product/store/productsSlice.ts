@@ -1,13 +1,13 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import type { ProductDTO } from '../services/products.types';
+import type { Product } from '../services/products.types';
 
 import { fetchProducts } from './productsThunk';
 
 type ProductsStatus = 'idle' | 'loading' | 'succeeded' | 'failed';
 
 type ProductsState = {
-  items: ProductDTO[];
+  items: Product[];
   status: ProductsStatus;
   error: string | null;
 };

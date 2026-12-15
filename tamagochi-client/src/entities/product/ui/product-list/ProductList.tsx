@@ -1,12 +1,12 @@
 import pinkTreasureJewelImage from '@/assets/images/pink-treasure-jewel.webp';
 
-import type { ProductDTO } from '../../services/products.types';
+import type { Product } from '../../services/products.types';
 
 import { ProductCard } from '../product-card';
 import styles from './ProductList.module.css';
 
 type ProductListProps = {
-  products: ProductDTO[];
+  products: Product[];
   emptyMessage?: string;
 };
 
@@ -32,7 +32,7 @@ export const ProductList = ({
               image={pinkTreasureJewelImage}
               name={product.title}
               price={product.price}
-              series={product.seria_title}
+              series={product.seriesTitle}
             />
           </li>
         ))}

@@ -21,6 +21,15 @@ export type RegistrationRequestDTO = {
   password: string;
 };
 
+export type RegistrationPayload = {
+  login: string;
+  name: string;
+  surname: string;
+  email: string;
+  phoneNumber: string;
+  password: string;
+};
+
 export type RegistrationResponseDTO = AccessTokenResponseDTO;
 
 export type RefreshResponseDTO = AccessTokenResponseDTO;

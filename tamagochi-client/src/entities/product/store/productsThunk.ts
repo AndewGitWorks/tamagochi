@@ -1,11 +1,11 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import type { ProductsQueryParams, ProductsResponseDTO } from '../services/products.types';
+import type { Product, ProductsQueryParams } from '../services/products.types';
 
 import { getProductsRequest } from '../services/productsService';
 
 export const fetchProducts = createAsyncThunk<
-  ProductsResponseDTO,
+  Product[],
   ProductsQueryParams,
   { rejectValue: string }
 >('products/fetchProducts', async (params, { rejectWithValue }) => {

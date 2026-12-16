@@ -1,0 +1,19 @@
+.profilePage {
+  margin-top: 30px;
+  padding-bottom: 90px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feedback {
+  flex: 1;
+
+  display: grid;
+  place-items: center;
+
+  font-size: 46px;
+  font-weight: 700;
+  text-align: center;
+}

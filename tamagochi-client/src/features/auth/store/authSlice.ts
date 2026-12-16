@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { restoreSession } from './authThunk';
+import { logout, restoreSession } from './authThunk';
 
 type AuthStatus = 'initializing' | 'authenticated' | 'unauthenticated';
 
@@ -32,6 +32,12 @@ export const authSlice = createSlice({
         state.authStatus = 'authenticated';
       })
       .addCase(restoreSession.rejected, (state) => {
+        state.authStatus = 'unauthenticated';
+      })
+      .addCase(logout.fulfilled, (state) => {
+        state.authStatus = 'unauthenticated';
+      })
+      .addCase(logout.rejected, (state) => {
         state.authStatus = 'unauthenticated';
       });
   },

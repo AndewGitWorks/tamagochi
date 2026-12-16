@@ -4,4 +4,4 @@ export { LoginForm } from './ui/login-form/LoginForm';
 export { RegistrationForm } from './ui/registration-form/RegistrationForm';
 
 export { default as authReducer, setUnauthenticated } from './store/authSlice';
-export { restoreSession } from './store/authThunk';
+export { logout, restoreSession } from './store/authThunk';

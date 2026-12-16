@@ -2,7 +2,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { tokenStorage } from '@/shared/utils/tokenStorage';
 
-import { refreshRequest } from '../services/authService';
+import { logoutRequest, refreshRequest } from '../services/authService';
 
 export const restoreSession = createAsyncThunk(
   'auth/restoreSession',
@@ -16,6 +16,19 @@ export const restoreSession = createAsyncThunk(
     } catch {
       tokenStorage.clearAccessToken();
       return rejectWithValue('Session expired or invalid');
+    }
+  },
+);
+
+export const logout = createAsyncThunk<void, void, { rejectValue: string }>(
+  'auth/logout',
+  async (_, { rejectWithValue }) => {
+    try {
+      await logoutRequest();
+    } catch {
+      return rejectWithValue('Failed to logout');
+    } finally {
+      tokenStorage.clearAccessToken();
     }
   },
 );

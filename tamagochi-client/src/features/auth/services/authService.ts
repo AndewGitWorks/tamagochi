@@ -26,3 +26,7 @@ export const refreshRequest = async () => {
   const res = await axiosApi.post<RefreshResponseDTO>('/refresh');
   return res;
 };
+
+export const logoutRequest = async () => {
+  await axiosApi.post<void>('/logout');
+};

@@ -8,6 +8,7 @@ import { HomePage } from '@/pages/home-page';
 import { LoginPage } from '@/pages/login-page';
 import { NotFoundPage } from '@/pages/not-found-page';
 import { ProductInfoPage } from '@/pages/product-info-page';
+import { ProfilePage } from '@/pages/profile-page';
 import { RegistrationPage } from '@/pages/registration-page';
 import { Loader } from '@/shared/ui';
 
@@ -41,7 +42,7 @@ export const router = createBrowserRouter([
           {
             Component: ProtectedRoute,
             children: [
-              { path: 'profile', element: null },
+              { path: 'profile', Component: ProfilePage },
               { path: 'favourites', Component: FavouritesPage },
               { path: 'cart', element: null },
             ],

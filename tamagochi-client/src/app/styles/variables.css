@@ -3,6 +3,7 @@
   --font-family-primary: 'Handjet', sans-serif;
   --letter-spacing: 0.04em;
   --letter-spacing-small: 0.02em;
+  --letter-spacing-big: 0.06em;
 
   /* Colors */
   --color-background: #000000;
@@ -10,6 +11,7 @@
   --color-pink: #ff55e4;
   --color-error: #ff8e8e;
   --color-white: #ffffff;
+  --color-black: #000000;
   --color-purple: #b488f2;
   --color-purple-shadow: #8d62c4;
   --color-green: #81c24e;

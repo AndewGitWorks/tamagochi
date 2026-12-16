@@ -9,3 +9,5 @@ export { default as CatalogIcon } from './catalog-icon.svg?react';
 export { default as SearchIcon } from './search-icon.svg?react';
 export { default as ClearIcon } from './clear.svg?react';
 export { default as AccordionArrow } from './accordion-arrow.svg?react';
+export { default as EditIcon } from './edit-icon.svg?react';
+export { default as ArrowRightIcon } from './arrow-right.svg?react';

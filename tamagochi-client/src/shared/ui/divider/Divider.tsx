@@ -1,13 +1,14 @@
 type DividerProps = {
+  height?: string;
   color?: string;
 };
 
-export const Divider = ({ color = 'var(--color-white)' }: DividerProps) => {
+export const Divider = ({ height = '9px', color = 'var(--color-white)' }: DividerProps) => {
   return (
     <hr
       style={{
         width: '100%',
-        height: '9px',
+        height: height,
         borderRadius: '20px',
         border: 'none',
         margin: 0,

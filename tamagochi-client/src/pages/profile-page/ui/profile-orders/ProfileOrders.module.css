@@ -1,0 +1,52 @@
+.ordersContainer {
+  width: min(100%, 816px);
+  margin-inline: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ordersHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ordersTitle {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.button {
+  background: none;
+  outline: none;
+  border: none;
+  cursor: pointer;
+
+  padding: 10px 20px;
+  border-radius: 36px;
+
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-white);
+  border: 2px solid var(--color-white);
+
+  transition: all 0.2s ease;
+}
+
+.button.active {
+  color: var(--color-pink);
+  border-color: var(--color-pink);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    border-color: var(--color-pink);
+  }
+}

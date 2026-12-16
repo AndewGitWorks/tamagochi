@@ -1,0 +1,77 @@
+.pageHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profileTopBar {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logoutButton {
+  width: 180px;
+}
+
+.profileName {
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-big);
+}
+
+.profileDetails {
+  width: 100%;
+
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.card {
+  padding: 22px;
+  background-color: var(--color-white);
+  border-radius: var(--border-radius-small);
+  color: var(--color-black);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.addressCard {
+  flex: 1 1 auto;
+}
+
+.ordersCard {
+  flex: 0 0 280px;
+}
+
+.contentAddress {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.contentOrders {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.addressTitle,
+.ordersTitle {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.addressDetails,
+.ordersCount {
+  font-size: 32px;
+  font-weight: 700;
+}

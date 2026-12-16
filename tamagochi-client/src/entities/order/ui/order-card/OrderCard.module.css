@@ -1,0 +1,74 @@
+.orderCard {
+  width: 100%;
+  background-color: var(--color-white);
+  border-radius: var(--border-radius-small);
+  color: var(--color-black);
+
+  padding: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.media {
+  width: 277px;
+  height: 144px;
+  border-radius: var(--border-radius-small);
+
+  background-color: var(--color-surface-muted);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-small);
+}
+
+.orderNumber {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-small);
+}
+
+.details {
+  display: flex;
+  justify-content: space-between;
+}
+
+.detailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.value {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.arrowButton {
+  border: none;
+  outline: none;
+  background: none;
+
+  cursor: pointer;
+  align-self: flex-end;
+}
+
+.arrowButton:focus-visible {
+  outline: 3px solid var(--color-pink);
+}

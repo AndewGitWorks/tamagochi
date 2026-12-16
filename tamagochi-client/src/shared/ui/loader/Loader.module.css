@@ -1,10 +1,112 @@
 .loaderWrapper {
+  min-height: inherit;
+  flex: 1;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: inherit;
 }
 
-.tamagotchi {
-  width: 350px;
+.wanderingEyes {
+  --eye-size: 60px;
+  --eye-gap: 9px;
+  --pupil-size: 19px;
+  --travel-distance: 19px;
+  --duration: 10s;
+
+  width: 216px;
+  height: 96px;
+  color: var(--color-purple);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eyes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--eye-gap);
+}
+
+.eye {
+  width: var(--eye-size);
+  height: var(--eye-size);
+  border-radius: 50%;
+
+  background-color: color-mix(in srgb, currentColor 16%, transparent);
+  background-image: radial-gradient(
+    circle var(--pupil-size),
+    currentColor 100%,
+    transparent 0
+  );
+  background-repeat: no-repeat;
+
+  animation:
+    wandering-eyes-move var(--duration) infinite,
+    wandering-eyes-blink var(--duration) infinite;
+}
+
+@keyframes wandering-eyes-move {
+  0%,
+  10% {
+    background-position: 0 0;
+  }
+
+  13%,
+  40% {
+    background-position: calc(var(--travel-distance) * -1) 0;
+  }
+
+  43%,
+  70% {
+    background-position: var(--travel-distance) 0;
+  }
+
+  73%,
+  90% {
+    background-position: 0 var(--travel-distance);
+  }
+
+  93%,
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@keyframes wandering-eyes-blink {
+  0%,
+  10%,
+  12%,
+  20%,
+  22%,
+  40%,
+  42%,
+  60%,
+  62%,
+  70%,
+  72%,
+  90%,
+  92%,
+  98%,
+  100% {
+    height: var(--eye-size);
+  }
+
+  11%,
+  21%,
+  41%,
+  61%,
+  71%,
+  91%,
+  99% {
+    height: calc(var(--eye-size) * 0.375);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eye {
+    animation: none;
+  }
 }

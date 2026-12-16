@@ -1,6 +1,15 @@
 .orderList {
+  width: 100%;
+
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: 100%;
+}
+
+.emptyMessage {
+  padding: 40px 0;
+
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
 }

@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router';
 
+import { useOrders } from '@/entities/order';
 import { useAccount } from '@/entities/user';
 import { logout } from '@/features/auth';
 import { useAppDispatch } from '@/shared/store/hooks';
@@ -12,14 +13,27 @@ import { ProfileOrders } from './ui/profile-orders/ProfileOrders';
 export const ProfilePage = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const { user, profile, status: accountStatus } = useAccount();
+  const { user, profile, status: accountStatus, error: accountError } = useAccount();
+  const { orders, status: ordersStatus, error: ordersError } = useOrders();
+
+  const isLoading =
+    accountStatus === 'idle' ||
+    accountStatus === 'loading' ||
+    ordersStatus === 'idle' ||
+    ordersStatus === 'loading';
+
+  const hasError =
+    accountStatus === 'failed' ||
+    ordersStatus === 'failed' ||
+    Boolean(accountError) ||
+    Boolean(ordersError);
 
   const handleLogout = async () => {
     await dispatch(logout());
     navigate('/', { replace: true });
   };
 
-  if (accountStatus === 'idle' || accountStatus === 'loading') {
+  if (isLoading) {
     return (
       <p className={styles.feedback} role="status">
         Загрузка профиля...
@@ -27,7 +41,7 @@ export const ProfilePage = () => {
     );
   }
 
-  if (accountStatus === 'failed' || !user || !profile) {
+  if (hasError || !user || !profile) {
     return (
       <p className={styles.feedback} role="alert">
         Не удалось загрузить профиль
@@ -45,7 +59,7 @@ export const ProfilePage = () => {
         onLogout={handleLogout}
       />
       <Divider height="2px" color={'var(--color-surface-muted)'} />
-      <ProfileOrders />
+      <ProfileOrders orders={orders} />
     </div>
   );
 };

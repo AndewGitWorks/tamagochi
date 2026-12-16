@@ -1,14 +1,26 @@
 import clsx from 'clsx';
 import { useState } from 'react';
 
-import { OrderList } from '@/entities/order';
+import { OrderList, type Order } from '@/entities/order';
 
 import styles from './ProfileOrders.module.css';
 
 type OrdersTab = 'active' | 'completed';
 
-export const ProfileOrders = () => {
+type ProfileOrdersProps = {
+  orders: Order[];
+};
+
+const isCompletedOrder = (order: Order) => {
+  return order.status === 'DELIVERED' || order.status === 'CANCELLED';
+};
+
+export const ProfileOrders = ({ orders }: ProfileOrdersProps) => {
   const [activeTab, setActiveTab] = useState<OrdersTab>('active');
+
+  const filteredOrders = orders.filter((order) => {
+    return activeTab === 'completed' ? isCompletedOrder(order) : !isCompletedOrder(order);
+  });
 
   return (
     <div className={styles.ordersContainer}>
@@ -30,7 +42,7 @@ export const ProfileOrders = () => {
           </button>
         </div>
       </div>
-      <OrderList />
+      <OrderList orders={filteredOrders} />
     </div>
   );
 };

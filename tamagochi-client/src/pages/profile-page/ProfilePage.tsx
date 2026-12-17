@@ -4,7 +4,7 @@ import { useOrders } from '@/entities/order';
 import { useAccount } from '@/entities/user';
 import { logout } from '@/features/auth';
 import { useAppDispatch } from '@/shared/store/hooks';
-import { Divider, Loader } from '@/shared/ui';
+import { Divider, FeedbackMessage, Loader } from '@/shared/ui';
 
 import styles from './ProfilePage.module.css';
 import { ProfileHeader } from './ui/profile-header/ProfileHeader';
@@ -34,11 +34,7 @@ export const ProfilePage = () => {
   }
 
   if (hasError || !user || !profile) {
-    return (
-      <p className={styles.feedback} role="alert">
-        Не удалось загрузить профиль
-      </p>
-    );
+    return <FeedbackMessage message="Не удалось загрузить профиль" />;
   }
 
   return (

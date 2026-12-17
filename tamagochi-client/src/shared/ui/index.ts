@@ -9,3 +9,4 @@ export { AnimatedLogo } from './animated-logo';
 export { Loader } from './loader';
 export { Accordion } from './accordion';
 export { Divider } from './divider';
+export { FeedbackMessage } from './feedback-message';

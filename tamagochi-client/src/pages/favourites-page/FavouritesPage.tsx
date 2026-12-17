@@ -1,10 +1,19 @@
 import { ProductList } from '@/entities/product';
 import { useFavourites } from '@/features/favourites';
+import { FeedbackMessage, Loader } from '@/shared/ui';
 
 import styles from './FavouritesPage.module.css';
 
 export const FavouritesPage = () => {
-  const { favouritesProducts } = useFavourites();
+  const { favouritesProducts, status } = useFavourites();
+
+  if (status === 'loading') {
+    return <Loader />;
+  }
+
+  if (status === 'failed') {
+    return <FeedbackMessage message="Не удалось загрузить избранное" />;
+  }
 
   return (
     <section className={styles.favouritesPage}>

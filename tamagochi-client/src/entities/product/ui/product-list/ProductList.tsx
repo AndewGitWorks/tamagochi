@@ -1,4 +1,5 @@
 import pinkTreasureJewelImage from '@/assets/images/pink-treasure-jewel.webp';
+import { FeedbackMessage } from '@/shared/ui';
 
 import type { Product } from '../../services/products.types';
 
@@ -15,11 +16,7 @@ export const ProductList = ({
   emptyMessage = 'Ничего не найдено :(',
 }: ProductListProps) => {
   if (!products.length) {
-    return (
-      <div className={styles.productList}>
-        <p className={styles.emptyMessage}>{emptyMessage}</p>
-      </div>
-    );
+    return <FeedbackMessage message={emptyMessage} />;
   }
 
   return (

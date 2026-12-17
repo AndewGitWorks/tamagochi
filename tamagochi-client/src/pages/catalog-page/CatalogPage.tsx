@@ -1,13 +1,22 @@
 import { useState } from 'react';
 
 import { ProductList, useProducts } from '@/entities/product';
+import { FeedbackMessage, Loader } from '@/shared/ui';
 
 import styles from './CatalogPage.module.css';
 import { CatalogSearch } from './ui/catalog-search/CatalogSearch';
 
 export const CatalogPage = () => {
-  const { products } = useProducts();
+  const { products, status } = useProducts();
   const [searchValue, setSearchValue] = useState('');
+
+  if (status === 'idle' || status === 'loading') {
+    return <Loader />;
+  }
+
+  if (status === 'failed') {
+    return <FeedbackMessage message="Не удалось загрузить каталог" />;
+  }
 
   const normalizedSearch = searchValue.trim().toLowerCase();
 

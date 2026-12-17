@@ -6,14 +6,3 @@
   flex-direction: column;
   gap: 10px;
 }
-
-.feedback {
-  flex: 1;
-
-  display: grid;
-  place-items: center;
-
-  font-size: 46px;
-  font-weight: 700;
-  text-align: center;
-}

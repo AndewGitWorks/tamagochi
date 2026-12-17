@@ -1,3 +1,5 @@
+import { FeedbackMessage } from '@/shared/ui';
+
 import type { Order } from '../../services/order.types';
 
 import { OrderCard } from '../order-card/OrderCard';
@@ -9,7 +11,7 @@ type OrderListProps = {
 
 export const OrderList = ({ orders }: OrderListProps) => {
   if (!orders.length) {
-    return <p className={styles.emptyMessage}>Заказов в этой категории ещё нет :(</p>;
+    return <FeedbackMessage message="Заказов в этой категории ещё нет :(" />;
   }
 
   return (

@@ -1,4 +1,6 @@
 import { ArrowRightIcon } from '@/assets/icons';
+import happyTamagotchiImage from '@/assets/images/happy-tamagotchi.webp';
+import workingTamagotchiImage from '@/assets/images/working-tamagotchi.webp';
 import { Divider } from '@/shared/ui';
 
 import type { Order, OrderStatus } from '../../services/order.types';
@@ -29,14 +31,12 @@ const priceFormatter = new Intl.NumberFormat('ru-RU', {
 export const OrderCard = ({ order }: OrderCardProps) => {
   const createdAt = dateFormatter.format(new Date(order.createdAt));
   const totalPrice = priceFormatter.format(order.totalPrice);
+  const isCompleted = order.status === 'DELIVERED' || order.status === 'CANCELLED';
+  const orderImage = isCompleted ? happyTamagotchiImage : workingTamagotchiImage;
 
   return (
     <div className={styles.orderCard}>
-      <img
-        src="/images/9/b55007e4-343a-4232-850c-b4e01665fd51.jpg"
-        alt="Чет тут будет"
-        className={styles.media}
-      />
+      <img src={orderImage} alt="" className={styles.media} />
 
       <div className={styles.content}>
         <div className={styles.header}>

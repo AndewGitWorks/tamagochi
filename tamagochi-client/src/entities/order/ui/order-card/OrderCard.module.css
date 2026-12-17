@@ -16,6 +16,7 @@
   width: 277px;
   height: 144px;
   border-radius: var(--border-radius-small);
+  object-fit: cover;
 
   background-color: var(--color-surface-muted);
 }

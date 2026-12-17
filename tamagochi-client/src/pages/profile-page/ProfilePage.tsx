@@ -4,7 +4,7 @@ import { useOrders } from '@/entities/order';
 import { useAccount } from '@/entities/user';
 import { logout } from '@/features/auth';
 import { useAppDispatch } from '@/shared/store/hooks';
-import { Divider } from '@/shared/ui';
+import { Divider, Loader } from '@/shared/ui';
 
 import styles from './ProfilePage.module.css';
 import { ProfileHeader } from './ui/profile-header/ProfileHeader';
@@ -13,8 +13,8 @@ import { ProfileOrders } from './ui/profile-orders/ProfileOrders';
 export const ProfilePage = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const { user, profile, status: accountStatus, error: accountError } = useAccount();
-  const { orders, status: ordersStatus, error: ordersError } = useOrders();
+  const { user, profile, status: accountStatus } = useAccount();
+  const { orders, status: ordersStatus } = useOrders();
 
   const isLoading =
     accountStatus === 'idle' ||
@@ -22,11 +22,7 @@ export const ProfilePage = () => {
     ordersStatus === 'idle' ||
     ordersStatus === 'loading';
 
-  const hasError =
-    accountStatus === 'failed' ||
-    ordersStatus === 'failed' ||
-    Boolean(accountError) ||
-    Boolean(ordersError);
+  const hasError = accountStatus === 'failed' || ordersStatus === 'failed';
 
   const handleLogout = async () => {
     await dispatch(logout());
@@ -34,11 +30,7 @@ export const ProfilePage = () => {
   };
 
   if (isLoading) {
-    return (
-      <p className={styles.feedback} role="status">
-        Загрузка профиля...
-      </p>
-    );
+    return <Loader />;
   }
 
   if (hasError || !user || !profile) {

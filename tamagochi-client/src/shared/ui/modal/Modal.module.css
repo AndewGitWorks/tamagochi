@@ -1,0 +1,48 @@
+.modal {
+  width: min(920px, calc(100vw - 80px));
+  max-height: calc(100vh - 80px);
+  padding: 40px;
+
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 1001;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+
+  overflow: hidden;
+  border: 3px solid var(--color-pink);
+  border-radius: var(--border-radius-medium);
+  color: var(--color-white);
+  background-color: var(--color-black);
+  font-family: var(--font-family-primary);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 46px;
+  font-weight: 700;
+}
+
+.closeButton {
+  flex-shrink: 0;
+}
+
+.closeButton svg path {
+  stroke: var(--color-white);
+}
+
+.content {
+  min-height: 0;
+  overflow-y: auto;
+}

@@ -10,3 +10,4 @@ export { Loader } from './loader';
 export { Accordion } from './accordion';
 export { Divider } from './divider';
 export { FeedbackMessage } from './feedback-message';
+export { Modal } from './modal';

@@ -7,9 +7,10 @@ import styles from './OrderList.module.css';
 
 type OrderListProps = {
   orders: Order[];
+  onOrderClick: (order: Order) => void;
 };
 
-export const OrderList = ({ orders }: OrderListProps) => {
+export const OrderList = ({ orders, onOrderClick }: OrderListProps) => {
   if (!orders.length) {
     return <FeedbackMessage message="Заказов в этой категории ещё нет :(" />;
   }
@@ -17,7 +18,7 @@ export const OrderList = ({ orders }: OrderListProps) => {
   return (
     <div className={styles.orderList}>
       {orders.map((order) => (
-        <OrderCard key={order.id} order={order} />
+        <OrderCard key={order.id} order={order} onClick={() => onOrderClick(order)} />
       ))}
     </div>
   );

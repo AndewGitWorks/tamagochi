@@ -14,6 +14,14 @@ export type OrderDTO = {
   status: OrderStatus;
 };
 
+export type OrderItemDTO = {
+  id: number;
+  order_id: number;
+  product_id: number;
+  quantity: number;
+  price: string;
+};
+
 export type OrdersQueryParams = {
   limit: number;
   offset: number;
@@ -25,4 +33,12 @@ export type Order = {
   totalPrice: number;
   createdAt: string;
   status: OrderStatus;
+};
+
+export type OrderItem = {
+  id: number;
+  orderId: number;
+  productId: number;
+  quantity: number;
+  price: number;
 };

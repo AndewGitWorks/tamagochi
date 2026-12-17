@@ -1,8 +1,12 @@
 .orderCard {
   width: 100%;
+  border: none;
   background-color: var(--color-white);
   border-radius: var(--border-radius-small);
   color: var(--color-black);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 
   padding: 20px;
 
@@ -10,6 +14,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 18px;
+}
+
+.orderCard:focus-visible {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 3px;
 }
 
 .media {
@@ -61,15 +70,7 @@
   font-weight: 700;
 }
 
-.arrowButton {
-  border: none;
-  outline: none;
-  background: none;
-
-  cursor: pointer;
+.arrowIcon {
+  display: inline-flex;
   align-self: flex-end;
-}
-
-.arrowButton:focus-visible {
-  outline: 3px solid var(--color-pink);
 }

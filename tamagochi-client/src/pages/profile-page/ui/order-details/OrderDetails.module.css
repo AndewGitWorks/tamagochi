@@ -1,0 +1,103 @@
+.orderDetails {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.orderNumber {
+  align-self: center;
+
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.status {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-pink);
+}
+
+.itemsSection {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.itemsTitle {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.itemsContent {
+  min-height: 160px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.itemsList {
+  max-height: 320px;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  overflow-y: auto;
+  list-style: none;
+}
+
+.itemRow {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.itemTitle,
+.itemPrice,
+.itemTotal {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.itemTitle {
+  min-width: 0;
+  flex: 1;
+}
+
+.itemPrice,
+.itemTotal {
+  white-space: nowrap;
+}
+
+.itemTotal {
+  min-width: 110px;
+  text-align: right;
+}
+
+.summary {
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.summaryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.label {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.value {
+  font-size: 28px;
+  font-weight: 700;
+}

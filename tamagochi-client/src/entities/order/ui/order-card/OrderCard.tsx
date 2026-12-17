@@ -3,39 +3,24 @@ import happyTamagotchiImage from '@/assets/images/happy-tamagotchi.webp';
 import workingTamagotchiImage from '@/assets/images/working-tamagotchi.webp';
 import { Divider } from '@/shared/ui';
 
-import type { Order, OrderStatus } from '../../services/order.types';
+import type { Order } from '../../services/order.types';
 
+import { formatOrderDate, formatOrderPrice, getOrderStatusLabel } from '../../lib/orderFormatters';
 import styles from './OrderCard.module.css';
 
 type OrderCardProps = {
   order: Order;
+  onClick: () => void;
 };
 
-const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
-  PENDING: 'В обработке',
-  PAID: 'Оплачен',
-  PAYMENT_FAILED: 'Ошибка оплаты',
-  DELIVERING: 'Доставляется',
-  DELIVERED: 'Доставлен',
-  CANCELLED: 'Отменён',
-};
-
-const dateFormatter = new Intl.DateTimeFormat('ru-RU');
-
-const priceFormatter = new Intl.NumberFormat('ru-RU', {
-  style: 'currency',
-  currency: 'RUB',
-  maximumFractionDigits: 0,
-});
-
-export const OrderCard = ({ order }: OrderCardProps) => {
-  const createdAt = dateFormatter.format(new Date(order.createdAt));
-  const totalPrice = priceFormatter.format(order.totalPrice);
+export const OrderCard = ({ order, onClick }: OrderCardProps) => {
+  const createdAt = formatOrderDate(order.createdAt);
+  const totalPrice = formatOrderPrice(order.totalPrice);
   const isCompleted = order.status === 'DELIVERED' || order.status === 'CANCELLED';
   const orderImage = isCompleted ? happyTamagotchiImage : workingTamagotchiImage;
 
   return (
-    <div className={styles.orderCard}>
+    <button type="button" className={styles.orderCard} onClick={onClick}>
       <img src={orderImage} alt="" className={styles.media} />
 
       <div className={styles.content}>
@@ -57,14 +42,14 @@ export const OrderCard = ({ order }: OrderCardProps) => {
           </div>
           <div className={styles.detailItem}>
             <span className={styles.label}>Статус:</span>
-            <span className={styles.value}>{ORDER_STATUS_LABELS[order.status]}</span>
+            <span className={styles.value}>{getOrderStatusLabel(order.status)}</span>
           </div>
         </div>
       </div>
 
-      <button type="button" className={styles.arrowButton}>
+      <span className={styles.arrowIcon} aria-hidden="true">
         <ArrowRightIcon />
-      </button>
-    </div>
+      </span>
+    </button>
   );
 };

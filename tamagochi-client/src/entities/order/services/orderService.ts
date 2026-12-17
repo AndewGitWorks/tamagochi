@@ -2,9 +2,9 @@ import type { AxiosRequestConfig } from 'axios';
 
 import { axiosApi } from '@/shared/api';
 
-import type { OrderDTO, OrdersQueryParams } from './order.types';
+import type { OrderDTO, OrderItemDTO, OrdersQueryParams } from './order.types';
 
-import { mapOrderDto } from './order.mapper';
+import { mapOrderDto, mapOrderItemDto } from './order.mapper';
 
 export const getOrdersRequest = async (
   params: OrdersQueryParams,
@@ -16,4 +16,13 @@ export const getOrdersRequest = async (
   });
 
   return orders.map(mapOrderDto);
+};
+
+export const getOrderItemsRequest = async (
+  orderId: number,
+  config?: AxiosRequestConfig,
+) => {
+  const items = await axiosApi.get<OrderItemDTO[]>(`/orders/${orderId}/items`, config);
+
+  return items.map(mapOrderItemDto);
 };

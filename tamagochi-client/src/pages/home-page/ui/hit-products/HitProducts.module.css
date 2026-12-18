@@ -1,3 +1,40 @@
 .hitProducts {
   width: 100%;
 }
+
+.skeletonHeader {
+  margin-bottom: 26px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.skeletonTrack {
+  display: flex;
+  gap: 18px;
+
+  overflow: hidden;
+}
+
+.skeletonCard {
+  flex: 0 0 calc((100% - 72px) / 4);
+}
+
+.skeletonMedia {
+  aspect-ratio: 1;
+
+  display: block;
+}
+
+.skeletonMedia span {
+  display: block;
+}
+
+.skeletonDescription {
+  margin-top: 10px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}

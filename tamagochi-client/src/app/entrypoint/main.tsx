@@ -7,6 +7,8 @@ import { router } from '@/app/router';
 import { store } from '@/app/store/store';
 import { setUnauthenticated } from '@/features/auth';
 import { setUnauthorizedHandler } from '@/shared/api';
+import 'react-loading-skeleton/dist/skeleton.css';
+
 import '@/app/styles/index.css';
 
 setUnauthorizedHandler(() => {

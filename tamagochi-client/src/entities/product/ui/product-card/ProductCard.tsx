@@ -32,7 +32,7 @@ export const ProductCard = ({ productId, image, name, price, series }: ProductCa
       </div>
 
       <div className={styles.productActions}>
-        <p className={styles.productPrice}>{price}</p>
+        <p className={styles.productPrice}>{price} ₽</p>
         <button
           className={styles.cartButton}
           type="button"

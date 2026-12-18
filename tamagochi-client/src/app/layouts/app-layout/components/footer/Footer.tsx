@@ -56,7 +56,7 @@ export const Footer = () => {
         <hr className={styles.divider} aria-hidden="true" />
 
         <div className={styles.footerBottom}>
-          <p>©2021–2025 ООО Тамагочи. Все права защищены.</p>
+          <p>©2021–2026 ООО Тамагочи. Все права защищены.</p>
           <Link className={styles.privacyLink} to="/privacy-policy">
             Политика конфиденциальности
           </Link>

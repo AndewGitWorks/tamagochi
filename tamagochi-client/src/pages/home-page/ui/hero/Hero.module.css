@@ -4,10 +4,10 @@
   overflow: hidden;
 
   border-radius: 20px;
-  background-image: url('../../../../assets/images/hero-bg.webp');
+  background-image: url('../../../../assets/images/hero-bg-hd.webp');
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 100%;
+  background-size: cover;
   background-color: var(--color-white);
 }
 

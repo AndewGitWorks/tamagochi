@@ -5,7 +5,11 @@ export type ProductDTO = {
   seria_title: string;
   bio: string;
   description: string;
-  specifications: { color?: string } | null;
+  specifications: {
+    color?: string;
+    recommended_age?: string;
+    included_components?: string;
+  } | null;
 };
 
 export type ProductsResponseDTO = ProductDTO[];
@@ -24,5 +28,7 @@ export type Product = {
   description: string;
   specifications: {
     color: string | null;
+    recommendedAge: string | null;
+    includedComponents: string | null;
   };
 };

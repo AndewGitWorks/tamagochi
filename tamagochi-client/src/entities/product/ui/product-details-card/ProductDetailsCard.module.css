@@ -65,7 +65,7 @@
 .specsItem {
   font-size: 20px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
 }
 

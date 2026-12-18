@@ -26,7 +26,19 @@ export const ProductDetailsCard = ({ product }: ProductDetailsCardProps) => {
           </li>
           <li className={styles.specsItem}>
             <span className={styles.specLabel}>Цвет:</span>
-            <span className={styles.specValue}>{product.specifications?.color ?? 'Не указан'}</span>
+            <span className={styles.specValue}>{product.specifications.color ?? 'Не указан'}</span>
+          </li>
+          <li className={styles.specsItem}>
+            <span className={styles.specLabel}>Рекомендуемый возраст:</span>
+            <span className={styles.specValue}>
+              {product.specifications.recommendedAge ?? 'Не указан'}
+            </span>
+          </li>
+          <li className={styles.specsItem}>
+            <span className={styles.specLabel}>Комплектация:</span>
+            <span className={styles.specValue}>
+              {product.specifications.includedComponents ?? 'Не указана'}
+            </span>
           </li>
         </ul>
       ),

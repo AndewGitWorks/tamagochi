@@ -82,3 +82,22 @@
   outline: 3px solid var(--color-pink);
   outline-offset: 3px;
 }
+
+@media (max-width: 768px) {
+  .sliderHeader {
+    margin-bottom: 20px;
+  }
+
+  .sliderControls {
+    width: 250px;
+    height: 44px;
+  }
+
+  .sliderTrack {
+    gap: 12px;
+  }
+
+  .productSlide {
+    flex-basis: calc((100% - 36px) / 4);
+  }
+}

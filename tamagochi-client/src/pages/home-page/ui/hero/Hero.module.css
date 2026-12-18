@@ -208,3 +208,93 @@
   outline: 3px solid var(--color-white);
   outline-offset: 3px;
 }
+
+@media (max-width: 768px) {
+  .hero {
+    height: 420px;
+  }
+
+  .heroTitle {
+    width: 310px;
+    height: 76px;
+    padding: 0 16px;
+    font-size: 32px;
+  }
+
+  .tamagotchi {
+    width: 280px;
+  }
+
+  .promoBanner {
+    width: 290px;
+    height: 125px;
+    padding: 8px;
+  }
+
+  .connectionBanner {
+    bottom: 16px;
+    left: 16px;
+  }
+
+  .saleBanner {
+    top: 16px;
+    right: 16px;
+  }
+
+  .promoImage {
+    inset: 8px;
+    width: calc(100% - 16px);
+    height: calc(100% - 16px);
+  }
+
+  .promoDate {
+    top: 11px;
+    left: 8px;
+    font-size: 16px;
+  }
+
+  .promoTag {
+    top: 8px;
+    right: 8px;
+    padding: 3px 7px;
+    font-size: 14px;
+  }
+
+  .promoTitle {
+    bottom: 11px;
+    left: 8px;
+    font-size: 18px;
+  }
+
+  .promoArrow {
+    right: 10px;
+    bottom: 9px;
+    width: 36px;
+    height: 30px;
+  }
+
+  .descriptionCard {
+    width: 320px;
+    min-height: 170px;
+    padding: 16px;
+    gap: 8px;
+  }
+
+  .descriptionTitle {
+    font-size: 22px;
+  }
+
+  .descriptionText {
+    font-size: 15px;
+  }
+
+  .collectionBar {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .collectionLink {
+    padding: 10px;
+    font-size: 18px;
+  }
+}

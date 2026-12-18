@@ -68,3 +68,43 @@
   gap: 18px;
   flex-shrink: 0;
 }
+
+@media (max-width: 768px) {
+  .header {
+    height: 56px;
+    margin-top: 20px;
+    gap: 8px;
+  }
+
+  .logo {
+    flex-basis: 175px;
+    height: 56px;
+    font-size: 28px;
+  }
+
+  .navigation {
+    min-width: 0;
+    height: 56px;
+    padding: 0 8px;
+  }
+
+  .navigationLink {
+    min-width: 0;
+    font-size: 18px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+
+  .actions > a {
+    width: 52px;
+    height: 52px;
+    flex-basis: 52px;
+  }
+
+  .actions > a span {
+    width: 30px;
+    height: 30px;
+  }
+}

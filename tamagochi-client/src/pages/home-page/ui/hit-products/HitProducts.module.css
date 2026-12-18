@@ -38,3 +38,22 @@
   flex-direction: column;
   gap: 5px;
 }
+
+@media (max-width: 768px) {
+  .skeletonHeader {
+    margin-bottom: 20px;
+  }
+
+  .skeletonTrack {
+    gap: 12px;
+  }
+
+  .skeletonCard {
+    flex-basis: calc((100% - 36px) / 4);
+  }
+
+  .skeletonDescription {
+    margin-top: 8px;
+    gap: 4px;
+  }
+}

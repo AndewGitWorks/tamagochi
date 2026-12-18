@@ -126,3 +126,42 @@
     font-size: 24px;
   }
 }
+
+@media (max-width: 768px) {
+  .catalogHeader {
+    margin-bottom: 20px;
+  }
+
+  .catalogButton {
+    width: 250px;
+    font-size: 20px;
+  }
+
+  .catalogGrid {
+    gap: 12px;
+  }
+
+  .cardTitle {
+    top: 12px;
+    left: 10px;
+    font-size: 20px;
+  }
+
+  .cardDescription {
+    height: 56px;
+    padding: 10px 50px 10px 8px;
+    font-size: 14px;
+  }
+
+  .cardArrow {
+    right: 7px;
+    bottom: 10px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .cardArrow svg {
+    width: 14px;
+    height: 20px;
+  }
+}

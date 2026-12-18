@@ -136,3 +136,45 @@
   outline: 3px solid var(--color-pink);
   outline-offset: 3px;
 }
+
+@media (max-width: 768px) {
+  .productHitBadge {
+    top: 12px;
+    right: 12px;
+    padding: 6px 8px;
+    font-size: 18px;
+  }
+
+  .productDescription {
+    margin-top: 8px;
+    gap: 4px;
+  }
+
+  .productSeries {
+    font-size: 18px;
+  }
+
+  .productName {
+    font-size: 22px;
+  }
+
+  .productActions {
+    height: 42px;
+    margin-top: 8px;
+  }
+
+  .productPrice {
+    margin: 3px 0 3px 3px;
+    padding: 0 6px 0 12px;
+    font-size: 28px;
+  }
+
+  .cartButton {
+    flex-basis: 36%;
+  }
+
+  .cartButton svg {
+    width: 28px;
+    height: 28px;
+  }
+}

@@ -7,13 +7,13 @@ import { addCartItem, fetchCart, removeCartItem, updateCartItem } from './cartTh
 type CartStatus = 'idle' | 'loading' | 'succeeded' | 'failed';
 
 type CartState = {
-  cart: Cart | null;
+  currentCart: Cart | null;
   status: CartStatus;
   error: string | null;
 };
 
 const initialState: CartState = {
-  cart: null,
+  currentCart: null,
   status: 'idle',
   error: null,
 };
@@ -23,7 +23,7 @@ export const cartSlice = createSlice({
   initialState,
   reducers: {
     clearCart: (state) => {
-      state.cart = null;
+      state.currentCart = null;
       state.status = 'idle';
       state.error = null;
     },
@@ -35,7 +35,7 @@ export const cartSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchCart.fulfilled, (state, action) => {
-        state.cart = action.payload;
+        state.currentCart = action.payload;
         state.status = 'succeeded';
       })
       .addCase(fetchCart.rejected, (state, action) => {
@@ -47,7 +47,7 @@ export const cartSlice = createSlice({
         state.error = null;
       })
       .addCase(addCartItem.fulfilled, (state, action) => {
-        state.cart = action.payload;
+        state.currentCart = action.payload;
         state.status = 'succeeded';
       })
       .addCase(addCartItem.rejected, (state, action) => {
@@ -58,7 +58,7 @@ export const cartSlice = createSlice({
         state.error = null;
       })
       .addCase(updateCartItem.fulfilled, (state, action) => {
-        state.cart = action.payload;
+        state.currentCart = action.payload;
         state.status = 'succeeded';
       })
       .addCase(updateCartItem.rejected, (state, action) => {
@@ -69,7 +69,7 @@ export const cartSlice = createSlice({
         state.error = null;
       })
       .addCase(removeCartItem.fulfilled, (state, action) => {
-        state.cart = action.payload;
+        state.currentCart = action.payload;
         state.status = 'succeeded';
       })
       .addCase(removeCartItem.rejected, (state, action) => {

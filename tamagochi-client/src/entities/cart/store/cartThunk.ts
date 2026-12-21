@@ -14,7 +14,9 @@ export const fetchCart = createAsyncThunk<Cart | null, void, { rejectValue: stri
   'cart/fetchCart',
   async (_, { rejectWithValue }) => {
     try {
-      return await getCartRequest();
+      const res = await getCartRequest();
+
+      return res;
     } catch (error: unknown) {
       if (axios.isAxiosError(error) && error.response?.status === 404) {
         return null;
@@ -29,7 +31,9 @@ export const addCartItem = createAsyncThunk<Cart, AddCartItemPayload, { rejectVa
   'cart/addCartItem',
   async (payload, { rejectWithValue }) => {
     try {
-      return await addCartItemRequest(payload);
+      const res = await addCartItemRequest(payload);
+
+      return res;
     } catch {
       return rejectWithValue('Failed to add item to cart');
     }
@@ -42,7 +46,9 @@ export const updateCartItem = createAsyncThunk<
   { rejectValue: string }
 >('cart/updateCartItem', async (payload, { rejectWithValue }) => {
   try {
-    return await updateCartItemRequest(payload);
+    const res = await updateCartItemRequest(payload);
+
+    return res;
   } catch {
     return rejectWithValue('Failed to update cart item');
   }
@@ -52,7 +58,9 @@ export const removeCartItem = createAsyncThunk<Cart, number, { rejectValue: stri
   'cart/removeCartItem',
   async (itemId, { rejectWithValue }) => {
     try {
-      return await removeCartItemRequest(itemId);
+      const res = await removeCartItemRequest(itemId);
+
+      return res;
     } catch {
       return rejectWithValue('Failed to remove item from cart');
     }

@@ -5,10 +5,10 @@ import { useCart } from '../../hooks/useCart';
 import styles from './CartButton.module.css';
 
 export const CartButton = () => {
-  const { cart } = useCart();
+  const { currentCart } = useCart();
 
   const itemsCount =
-    cart?.items.reduce((total, item) => {
+    currentCart?.items.reduce((total, item) => {
       return total + item.quantity;
     }, 0) ?? 0;
 

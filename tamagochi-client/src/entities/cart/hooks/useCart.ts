@@ -7,7 +7,7 @@ import { fetchCart } from '../store/cartThunk';
 export const useCart = () => {
   const dispatch = useAppDispatch();
 
-  const cart = useAppSelector((state) => state.cart.cart);
+  const currentCart = useAppSelector((state) => state.cart.currentCart);
   const status = useAppSelector((state) => state.cart.status);
   const error = useAppSelector((state) => state.cart.error);
 
@@ -17,5 +17,5 @@ export const useCart = () => {
     }
   }, [dispatch, status]);
 
-  return { cart, status, error };
+  return { currentCart, status, error };
 };

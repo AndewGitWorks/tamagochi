@@ -25,7 +25,7 @@ export const AddToCartButton = ({
   const navigate = useNavigate();
   const authStatus = useAppSelector((state) => state.auth.authStatus);
   const cartItem = useAppSelector((state) => {
-    return state.cart.cart?.items.find((item) => item.productId === productId);
+    return state.cart.currentCart?.items.find((item) => item.productId === productId);
   });
   const [isPending, setIsPending] = useState(false);
 

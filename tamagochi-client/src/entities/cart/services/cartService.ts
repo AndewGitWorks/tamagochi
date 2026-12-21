@@ -15,35 +15,35 @@ import {
 } from './cart.mapper';
 
 export const getCartRequest = async (config?: AxiosRequestConfig) => {
-  const cart = await axiosApi.get<CartDTO>('/cart', config);
+  const res = await axiosApi.get<CartDTO>('/cart', config);
 
-  return mapCartDto(cart);
+  return mapCartDto(res);
 };
 
 export const addCartItemRequest = async (
   payload: AddCartItemPayload,
   config?: AxiosRequestConfig,
 ) => {
-  const cart = await axiosApi.post<CartDTO>('/cart/items', mapAddCartItemPayload(payload), config);
+  const res = await axiosApi.post<CartDTO>('/cart/items', mapAddCartItemPayload(payload), config);
 
-  return mapCartDto(cart);
+  return mapCartDto(res);
 };
 
 export const updateCartItemRequest = async (
   payload: UpdateCartItemPayload,
   config?: AxiosRequestConfig,
 ) => {
-  const cart = await axiosApi.put<CartDTO>(
+  const res = await axiosApi.put<CartDTO>(
     `/cart/items/${payload.itemId}`,
     mapUpdateCartItemPayload(payload),
     config,
   );
 
-  return mapCartDto(cart);
+  return mapCartDto(res);
 };
 
 export const removeCartItemRequest = async (itemId: number) => {
-  const cart = await axiosApi.delete<CartDTO>(`/cart/items/${itemId}`);
+  const res = await axiosApi.delete<CartDTO>(`/cart/items/${itemId}`);
 
-  return mapCartDto(cart);
+  return mapCartDto(res);
 };

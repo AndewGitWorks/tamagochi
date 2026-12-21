@@ -100,14 +100,16 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .cartSummary {
     width: 100%;
     min-height: 430px;
     padding: 30px;
     flex: 0 0 auto;
   }
+}
 
+@media (max-width: 768px) {
   .itemsList {
     min-height: 150px;
   }

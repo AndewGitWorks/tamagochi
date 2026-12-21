@@ -69,6 +69,13 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .cartContent {
+    flex-direction: column;
+    gap: 40px;
+  }
+}
+
 @media (max-width: 768px) {
   .cartPageHeader {
     gap: 20px;
@@ -89,11 +96,6 @@
   .catalogLink {
     gap: 8px;
     font-size: 20px;
-  }
-
-  .cartContent {
-    flex-direction: column;
-    gap: 40px;
   }
 
   .itemsList {

@@ -2,6 +2,7 @@ import type { OrderStatus } from '../services/order.types';
 
 const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
   PENDING: 'В обработке',
+  AWAITING_PAYMENT: 'Ожидает оплаты',
   PAID: 'Оплачен',
   PAYMENT_FAILED: 'Ошибка оплаты',
   DELIVERING: 'Доставляется',

@@ -11,9 +11,10 @@ type CartSummaryItem = {
 type CartSummaryProps = {
   items: CartSummaryItem[];
   totalPrice: number;
+  onCheckout: () => void;
 };
 
-export const CartSummary = ({ items, totalPrice }: CartSummaryProps) => {
+export const CartSummary = ({ items, totalPrice, onCheckout }: CartSummaryProps) => {
   return (
     <aside className={styles.cartSummary}>
       <h2 className={styles.title}>Ваш заказ</h2>
@@ -32,7 +33,7 @@ export const CartSummary = ({ items, totalPrice }: CartSummaryProps) => {
         <span>{formatOrderPrice(totalPrice)}</span>
       </div>
 
-      <button className={styles.checkoutButton} type="button">
+      <button className={styles.checkoutButton} type="button" onClick={onCheckout}>
         <span>Оформить заказ</span>
         <span className={styles.arrow}>→</span>
       </button>

@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 
 import { ArrowLeftIcon } from '@/assets/icons';
 import { useCart } from '@/entities/cart';
 import { useProducts } from '@/entities/product';
+import { useAccount } from '@/entities/user';
+import { CheckoutModal } from '@/features/cart';
 import { FeedbackMessage, Loader } from '@/shared/ui';
 
 import styles from './CartPage.module.css';
@@ -10,16 +13,22 @@ import { CartItem } from './ui/cart-item/CartItem';
 import { CartSummary } from './ui/cart-summary/CartSummary';
 
 export const CartPage = () => {
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+
   const { currentCart, status: cartStatus } = useCart();
   const { products, status: productsStatus } = useProducts();
+  const { user, profile, status: accountStatus } = useAccount();
 
   const isLoading =
     cartStatus === 'idle' ||
     cartStatus === 'loading' ||
     productsStatus === 'idle' ||
-    productsStatus === 'loading';
+    productsStatus === 'loading' ||
+    accountStatus === 'idle' ||
+    accountStatus === 'loading';
 
-  const hasError = cartStatus === 'failed' || productsStatus === 'failed';
+  const hasError =
+    cartStatus === 'failed' || productsStatus === 'failed' || accountStatus === 'failed';
 
   const itemsCount =
     currentCart?.items.reduce((total, item) => {
@@ -68,8 +77,20 @@ export const CartPage = () => {
               quantity: item.quantity,
             }))}
             totalPrice={currentCart.order.totalPrice}
+            onCheckout={() => setIsCheckoutOpen(true)}
           />
         </div>
+      )}
+
+      {isCheckoutOpen && user && profile && currentCart && (
+        <CheckoutModal
+          fullName={`${user.name} ${user.surname}`}
+          phoneNumber={user.phoneNumber}
+          address={profile.address}
+          totalPrice={currentCart.order.totalPrice}
+          onClose={() => setIsCheckoutOpen(false)}
+          onSubmit={() => undefined}
+        />
       )}
     </section>
   );

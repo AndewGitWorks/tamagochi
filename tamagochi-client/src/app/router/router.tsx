@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router';
 
 import { store } from '@/app/store/store';
 import { restoreSession } from '@/features/auth';
+import { CartPage } from '@/pages/cart-page';
 import { CatalogPage } from '@/pages/catalog-page';
 import { FavouritesPage } from '@/pages/favourites-page';
 import { HomePage } from '@/pages/home-page';
@@ -44,7 +45,7 @@ export const router = createBrowserRouter([
             children: [
               { path: 'profile', Component: ProfilePage },
               { path: 'favourites', Component: FavouritesPage },
-              { path: 'cart', element: null },
+              { path: 'cart', Component: CartPage },
             ],
           },
 

@@ -12,7 +12,7 @@ import styles from './FavouriteButton.module.css';
 type FavouriteButtonProps = {
   productId: number;
   productName: string;
-  variant?: 'card' | 'details';
+  variant?: 'card' | 'details' | 'cart';
 };
 
 export const FavouriteButton = ({
@@ -59,6 +59,19 @@ export const FavouriteButton = ({
         className={clsx(styles.favouriteIconButton, { [styles.active]: isFavourite })}>
         <HeartIcon />
       </IconButton>
+    );
+  }
+
+  if (variant === 'cart') {
+    return (
+      <button
+        className={clsx(styles.cartFavouriteButton, { [styles.active]: isFavourite })}
+        type="button"
+        aria-label={label}
+        disabled={isPending}
+        onClick={handleClick}>
+        <HeartIcon />
+      </button>
     );
   }
 

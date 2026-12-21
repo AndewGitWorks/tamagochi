@@ -11,3 +11,4 @@ export { default as ClearIcon } from './clear.svg?react';
 export { default as AccordionArrow } from './accordion-arrow.svg?react';
 export { default as EditIcon } from './edit-icon.svg?react';
 export { default as ArrowRightIcon } from './arrow-right.svg?react';
+export { default as BinIcon } from './bin.svg?react';

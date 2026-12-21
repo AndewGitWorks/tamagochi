@@ -1,0 +1,180 @@
+.cartItem {
+  min-height: 280px;
+  padding: 30px 0;
+
+  display: flex;
+  align-items: center;
+  gap: 30px;
+
+  border-bottom: 3px solid var(--color-purple);
+}
+
+.productImage {
+  width: 220px;
+  height: 220px;
+  flex: 0 0 220px;
+
+  object-fit: contain;
+  border-radius: var(--border-radius-medium);
+  background-color: var(--color-white);
+}
+
+.productInfo {
+  align-self: stretch;
+  min-width: 0;
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.productSeries {
+  color: var(--color-purple);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.productTitle {
+  margin-top: 8px;
+
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.productControls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.quantityControl {
+  width: 240px;
+  height: 58px;
+  flex: 0 0 240px;
+}
+
+.quantityControl > * {
+  height: 100%;
+}
+
+.unitPrice {
+  font-size: 25px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.itemSummary {
+  align-self: stretch;
+  flex: 0 0 170px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.itemTotal {
+  font-size: 44px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.itemActions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.removeButton {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  color: var(--color-pink);
+  background-color: transparent;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.removeButton svg {
+  width: 42px;
+  height: 42px;
+}
+
+.removeButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.removeButton:focus-visible {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .removeButton:hover:not(:disabled) {
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 768px) {
+  .cartItem {
+    min-height: 220px;
+    padding: 24px 0;
+    gap: 20px;
+  }
+
+  .productImage {
+    width: 170px;
+    height: 170px;
+    flex-basis: 170px;
+  }
+
+  .productSeries {
+    font-size: 20px;
+  }
+
+  .productTitle {
+    margin-top: 6px;
+    font-size: 32px;
+  }
+
+  .productControls {
+    gap: 12px;
+  }
+
+  .quantityControl {
+    width: 190px;
+    height: 50px;
+    flex-basis: 190px;
+  }
+
+  .unitPrice {
+    font-size: 20px;
+  }
+
+  .itemSummary {
+    flex-basis: 130px;
+  }
+
+  .itemTotal {
+    font-size: 34px;
+  }
+
+  .itemActions {
+    gap: 10px;
+  }
+
+  .removeButton,
+  .removeButton svg {
+    width: 40px;
+    height: 40px;
+  }
+}

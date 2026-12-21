@@ -40,6 +40,36 @@
   box-shadow: 4px 5px var(--color-pink);
 }
 
+.cartFavouriteButton {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  color: var(--color-pink);
+  background-color: transparent;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.cartFavouriteButton svg {
+  width: 42px;
+  height: 42px;
+}
+
+.cartFavouriteButton.active path {
+  fill: var(--color-pink);
+}
+
+.cartFavouriteButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 @media (hover: hover) {
   .favouriteButton:hover {
     opacity: 0.8;
@@ -48,6 +78,18 @@
   .favouriteIconButton.active:hover:not(:disabled) {
     box-shadow: 3px 4px var(--color-pink);
   }
+
+  .cartFavouriteButton:hover:not(:disabled) {
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 768px) {
+  .cartFavouriteButton,
+  .cartFavouriteButton svg {
+    width: 40px;
+    height: 40px;
+  }
 }
 
 .favouriteButton:active {
@@ -55,6 +97,11 @@
 }
 
 .favouriteButton:focus-visible {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 3px;
+}
+
+.cartFavouriteButton:focus-visible {
   outline: 3px solid var(--color-pink);
   outline-offset: 3px;
 }

@@ -1,0 +1,124 @@
+.contactsPage {
+  margin-top: 40px;
+  padding-bottom: 90px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 45px;
+}
+
+.pageTitle {
+  font-size: 64px;
+  line-height: 1;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: 65px;
+}
+
+.image {
+  width: 56%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+
+  border: 5px solid var(--color-white);
+  border-radius: var(--border-radius-small);
+  box-shadow: 0 8px var(--color-purple);
+}
+
+.description {
+  min-width: 0;
+  flex: 1;
+
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.title {
+  font-size: 52px;
+  line-height: 1;
+}
+
+.email {
+  color: var(--color-pink-light);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: underline;
+  transition: opacity 0.2s ease;
+}
+
+.text {
+  max-width: 500px;
+  font-size: 28px;
+  line-height: 1.35;
+}
+
+.partnersLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.partnersLink svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-pink);
+}
+
+@media (hover: hover) {
+  .email:hover {
+    opacity: 0.8;
+  }
+
+  .partnersLink:hover {
+    color: var(--color-pink-light);
+  }
+}
+
+.email:focus-visible,
+.partnersLink:focus-visible {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .contactsPage {
+    gap: 35px;
+  }
+
+  .pageTitle {
+    font-size: 52px;
+  }
+
+  .content {
+    gap: 30px;
+  }
+
+  .description {
+    gap: 18px;
+  }
+
+  .title {
+    font-size: 40px;
+  }
+
+  .email {
+    font-size: 30px;
+  }
+
+  .text,
+  .partnersLink {
+    font-size: 22px;
+  }
+}

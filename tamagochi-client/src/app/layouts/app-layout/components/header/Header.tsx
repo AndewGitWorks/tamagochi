@@ -11,7 +11,7 @@ const menuItems = [
   { path: '/catalog', label: 'Каталог' },
   { path: '/about-us', label: 'О нас' },
   { path: '/contacts', label: 'Контакты' },
-  { path: '/news', label: 'Новости' },
+  { path: '/partners', label: 'Партнерам' },
 ];
 
 const actionItems = [

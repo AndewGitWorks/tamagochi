@@ -5,7 +5,6 @@ import type { Product } from '../services/products.types';
 import { fetchProducts } from './productsThunk';
 
 type ProductsStatus = 'idle' | 'loading' | 'succeeded' | 'failed';
-
 type ProductsState = {
   items: Product[];
   status: ProductsStatus;

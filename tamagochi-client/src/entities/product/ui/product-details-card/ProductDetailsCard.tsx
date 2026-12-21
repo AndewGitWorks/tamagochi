@@ -1,4 +1,4 @@
-import pinkTreasureJewelImage from '@/assets/images/pink-treasure-jewel.webp';
+import productPlaceholderImage from '@/assets/images/product-placeholder.png';
 import { FavouriteButton } from '@/features/favourites';
 import { Accordion, Button } from '@/shared/ui';
 
@@ -47,7 +47,11 @@ export const ProductDetailsCard = ({ product }: ProductDetailsCardProps) => {
 
   return (
     <div className={styles.productDetailsCard}>
-      <img src={pinkTreasureJewelImage} alt={product.title} className={styles.cardImage} />
+      <img
+        src={product.imageUrl ?? productPlaceholderImage}
+        alt={product.title}
+        className={styles.cardImage}
+      />
       <div className={styles.productDetails}>
         <div className={styles.productHeader}>
           <h2 className={styles.productTitle}>“{product.title}”</h2>

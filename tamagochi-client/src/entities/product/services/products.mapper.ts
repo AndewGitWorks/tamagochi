@@ -1,4 +1,6 @@
-import type { Product, ProductDTO } from './products.types';
+import { baseURL } from '@/shared/api';
+
+import type { Product, ProductDTO, ProductImageDTO } from './products.types';
 
 export const mapProductDto = (dto: ProductDTO): Product => {
   return {
@@ -14,4 +16,9 @@ export const mapProductDto = (dto: ProductDTO): Product => {
       includedComponents: dto.specifications?.included_components ?? null,
     },
   };
+};
+
+export const mapProductImageDto = (dto: ProductImageDTO) => {
+  if (!dto?.url) return null;
+  return new URL(dto.url, baseURL).toString();
 };

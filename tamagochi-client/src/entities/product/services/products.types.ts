@@ -23,6 +23,7 @@ export type Product = {
   id: number;
   title: string;
   price: number;
+  imageUrl: string | null;
   seriesTitle: string;
   bio: string;
   description: string;
@@ -31,4 +32,15 @@ export type Product = {
     recommendedAge: string | null;
     includedComponents: string | null;
   };
+};
+
+export type ProductImageDTO = {
+  url: string;
+};
+
+export type ProductImagesDTO = ProductImageDTO[];
+
+export type ProductImagesQueryParams = {
+  limit: number;
+  offset: number;
 };

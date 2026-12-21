@@ -2,7 +2,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import type { Product, ProductsQueryParams } from '../services/products.types';
 
-import { getProductsRequest } from '../services/productsService';
+import { getProductImageRequest, getProductsRequest } from '../services/productsService';
 
 export const fetchProducts = createAsyncThunk<
   Product[],
@@ -10,9 +10,20 @@ export const fetchProducts = createAsyncThunk<
   { rejectValue: string }
 >('products/fetchProducts', async (params, { rejectWithValue }) => {
   try {
-    const res = await getProductsRequest(params);
+    const products = await getProductsRequest(params);
 
-    return res;
+    const productsRequests = products.map(async (product) => {
+      const images = await getProductImageRequest(product.id);
+
+      return {
+        ...product,
+        imageUrl: images[0] ?? null,
+      };
+    });
+
+    const productsWithImages = await Promise.all(productsRequests);
+
+    return productsWithImages;
   } catch {
     return rejectWithValue('Failed to load products');
   }

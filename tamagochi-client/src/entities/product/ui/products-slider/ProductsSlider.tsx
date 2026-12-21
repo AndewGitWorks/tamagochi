@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 
 import { ArrowLeftIcon } from '@/assets/icons';
-import pinkTreasureJewelImage from '@/assets/images/pink-treasure-jewel.webp';
+import productPlaceholderImage from '@/assets/images/product-placeholder.png';
 import { SectionTitle } from '@/shared/ui';
 
 import type { Product } from '../../services/products.types';
@@ -70,7 +70,7 @@ export const ProductsSlider = ({ leading, title, products }: SliderProps) => {
           <li key={product.id} className={styles.productSlide}>
             <ProductCard
               productId={product.id}
-              image={pinkTreasureJewelImage}
+              image={product.imageUrl ?? productPlaceholderImage}
               name={product.title}
               price={product.price}
               series={product.seriesTitle}

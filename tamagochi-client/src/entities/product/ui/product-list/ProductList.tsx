@@ -1,4 +1,4 @@
-import pinkTreasureJewelImage from '@/assets/images/pink-treasure-jewel.webp';
+import productPlaceholderImage from '@/assets/images/product-placeholder.png';
 import { FeedbackMessage } from '@/shared/ui';
 
 import type { Product } from '../../services/products.types';
@@ -26,7 +26,7 @@ export const ProductList = ({
           <li key={product.id} className={styles.listItem}>
             <ProductCard
               productId={product.id}
-              image={pinkTreasureJewelImage}
+              image={product.imageUrl ?? productPlaceholderImage}
               name={product.title}
               price={product.price}
               series={product.seriesTitle}

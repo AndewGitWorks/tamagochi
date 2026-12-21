@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -11,6 +12,8 @@ type ModalProps = {
   children: ReactNode;
   title: string;
   onClose: () => void;
+  className?: string;
+  showHeader?: boolean;
 };
 
 const FOCUSABLE_ELEMENTS = [
@@ -22,7 +25,7 @@ const FOCUSABLE_ELEMENTS = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(',');
 
-export const Modal = ({ children, title, onClose }: ModalProps) => {
+export const Modal = ({ children, title, onClose, className, showHeader = true }: ModalProps) => {
   const modalRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   const titleId = useId();
@@ -105,19 +108,21 @@ export const Modal = ({ children, title, onClose }: ModalProps) => {
       <ModalOverlay onClose={onClose} />
       <div
         ref={modalRef}
-        className={styles.modal}
+        className={clsx(styles.modal, className)}
         role="dialog"
         aria-modal="true"
-        aria-labelledby={titleId}
-        tabIndex={-1}>
-        <div className={styles.header}>
-          <h2 id={titleId} className={styles.title}>
-            {title}
-          </h2>
-          <IconButton className={styles.closeButton} label="Закрыть" onClick={onClose}>
-            <ClearIcon />
-          </IconButton>
-        </div>
+        aria-label={showHeader ? undefined : title}
+        aria-labelledby={showHeader ? titleId : undefined}>
+        {showHeader && (
+          <div className={styles.header}>
+            <h2 id={titleId} className={styles.title}>
+              {title}
+            </h2>
+            <IconButton className={styles.closeButton} label="Закрыть" onClick={onClose}>
+              <ClearIcon />
+            </IconButton>
+          </div>
+        )}
         <div className={styles.content}>{children}</div>
       </div>
     </>,

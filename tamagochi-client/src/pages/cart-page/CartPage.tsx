@@ -5,7 +5,12 @@ import { ArrowLeftIcon } from '@/assets/icons';
 import { useCart } from '@/entities/cart';
 import { useProducts } from '@/entities/product';
 import { useAccount } from '@/entities/user';
-import { CheckoutModal } from '@/features/cart';
+import {
+  CheckoutModal,
+  CheckoutSuccess,
+  useCheckout,
+  type CheckoutFields,
+} from '@/features/cart';
 import { FeedbackMessage, Loader } from '@/shared/ui';
 
 import styles from './CartPage.module.css';
@@ -13,11 +18,12 @@ import { CartItem } from './ui/cart-item/CartItem';
 import { CartSummary } from './ui/cart-summary/CartSummary';
 
 export const CartPage = () => {
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [checkoutTotal, setCheckoutTotal] = useState<number | null>(null);
 
   const { currentCart, status: cartStatus } = useCart();
   const { products, status: productsStatus } = useProducts();
   const { user, profile, status: accountStatus } = useAccount();
+  const { status: checkoutStatus, handleCheckout } = useCheckout();
 
   const isLoading =
     cartStatus === 'idle' ||
@@ -41,6 +47,23 @@ export const CartPage = () => {
 
       return product ? [{ item, product }] : [];
     }) ?? [];
+
+  const handleCheckoutSubmit = async (fields: CheckoutFields) => {
+    const deliveryAddress = [
+      fields.address.trim(),
+      fields.apartment.trim() && `кв. ${fields.apartment.trim()}`,
+      fields.floor.trim() && `этаж ${fields.floor.trim()}`,
+      fields.intercom.trim() && `домофон ${fields.intercom.trim()}`,
+    ]
+      .filter(Boolean)
+      .join(', ');
+
+    try {
+      await handleCheckout(deliveryAddress);
+    } catch {
+      return;
+    }
+  };
 
   return (
     <section className={styles.cartPage}>
@@ -77,20 +100,23 @@ export const CartPage = () => {
               quantity: item.quantity,
             }))}
             totalPrice={currentCart.order.totalPrice}
-            onCheckout={() => setIsCheckoutOpen(true)}
+            onCheckout={() => setCheckoutTotal(currentCart.order.totalPrice)}
           />
         </div>
       )}
 
-      {isCheckoutOpen && user && profile && currentCart && (
+      {checkoutTotal !== null && user && profile && checkoutStatus !== 'succeeded' && (
         <CheckoutModal
           fullName={`${user.name} ${user.surname}`}
           phoneNumber={user.phoneNumber}
           address={profile.address}
-          totalPrice={currentCart.order.totalPrice}
-          onClose={() => setIsCheckoutOpen(false)}
-          onSubmit={() => undefined}
+          totalPrice={checkoutTotal}
+          onClose={() => setCheckoutTotal(null)}
+          onSubmit={handleCheckoutSubmit}
         />
+      )}
+      {checkoutTotal !== null && checkoutStatus === 'succeeded' && (
+        <CheckoutSuccess onClose={() => setCheckoutTotal(null)} />
       )}
     </section>
   );

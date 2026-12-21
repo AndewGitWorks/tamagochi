@@ -27,6 +27,11 @@ export const cartSlice = createSlice({
       state.status = 'idle';
       state.error = null;
     },
+    clearCurrentCart: (state) => {
+      state.currentCart = null;
+      state.status = 'succeeded';
+      state.error = null;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -78,5 +83,5 @@ export const cartSlice = createSlice({
   },
 });
 
-export const { clearCart } = cartSlice.actions;
+export const { clearCart, clearCurrentCart } = cartSlice.actions;
 export default cartSlice.reducer;

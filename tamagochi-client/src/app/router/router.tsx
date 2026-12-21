@@ -36,7 +36,6 @@ export const router = createBrowserRouter([
           { path: 'contacts', element: null },
           { path: 'news', element: null },
           { path: 'partners', element: null },
-          { path: 'privacy-policy', element: null },
 
           { path: 'products/:productId', Component: ProductInfoPage },
 

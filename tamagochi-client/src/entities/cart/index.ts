@@ -1,4 +1,5 @@
 export { CartButton } from './ui/cart-button/CartButton';
+export { QuantityControl } from './ui/quantity-control/QuantityControl';
 
 export { useCart } from './hooks/useCart';
 

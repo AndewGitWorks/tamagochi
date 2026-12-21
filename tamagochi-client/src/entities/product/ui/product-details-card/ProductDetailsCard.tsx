@@ -1,6 +1,7 @@
 import productPlaceholderImage from '@/assets/images/product-placeholder.png';
+import { AddToCartButton } from '@/features/cart';
 import { FavouriteButton } from '@/features/favourites';
-import { Accordion, Button } from '@/shared/ui';
+import { Accordion } from '@/shared/ui';
 
 import type { Product } from '../../services/products.types';
 
@@ -65,7 +66,11 @@ export const ProductDetailsCard = ({ product }: ProductDetailsCardProps) => {
         <Accordion items={accordionItems} defaultExpanded={0} />
         <div className={styles.detailsCardFooter}>
           <div className={styles.productActions}>
-            <Button title="Добавить в корзину" className={styles.addCartBtn} />
+            <AddToCartButton
+              variant="details"
+              productId={product.id}
+              productName={product.title}
+            />
             <FavouriteButton variant="details" productId={product.id} productName={product.title} />
           </div>
           <span className={styles.productPrice}>{Math.round(product.price)} ₽</span>

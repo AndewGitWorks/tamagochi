@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 
-import { BasketIcon } from '@/assets/icons';
+import { AddToCartButton } from '@/features/cart';
 import { FavouriteButton } from '@/features/favourites';
 
 import styles from './ProductCard.module.css';
@@ -32,13 +32,7 @@ export const ProductCard = ({ productId, image, name, price, series }: ProductCa
       </div>
 
       <div className={styles.productActions}>
-        <p className={styles.productPrice}>{price} ₽</p>
-        <button
-          className={styles.cartButton}
-          type="button"
-          aria-label={`Добавить ${name} в корзину`}>
-          <BasketIcon />
-        </button>
+        <AddToCartButton productId={productId} productName={name} price={price} />
       </div>
     </div>
   );

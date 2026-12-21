@@ -86,57 +86,6 @@
   background-color: var(--color-white);
 }
 
-.productPrice {
-  flex: 1;
-  min-width: 0;
-  margin: 4px 0 4px 4px;
-  padding: 0 12px 0 24px;
-
-  display: flex;
-  align-items: center;
-
-  border-radius: 40px 0 0 40px;
-  color: var(--color-pink);
-  background-color: var(--color-background);
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.cartButton {
-  flex: 0 0 38%;
-  height: 100%;
-  padding: 0;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  border: none;
-  color: var(--color-pink);
-  background-color: var(--color-white);
-  cursor: pointer;
-}
-
-.cartButton {
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-}
-
-@media (hover: hover) {
-  .cartButton:hover {
-    opacity: 0.8;
-  }
-}
-
-
-.cartButton:focus-visible {
-  outline: 3px solid var(--color-pink);
-  outline-offset: 3px;
-}
-
 @media (max-width: 768px) {
   .productHitBadge {
     top: 12px;
@@ -163,18 +112,4 @@
     margin-top: 8px;
   }
 
-  .productPrice {
-    margin: 3px 0 3px 3px;
-    padding: 0 6px 0 12px;
-    font-size: 28px;
-  }
-
-  .cartButton {
-    flex-basis: 36%;
-  }
-
-  .cartButton svg {
-    width: 28px;
-    height: 28px;
-  }
 }

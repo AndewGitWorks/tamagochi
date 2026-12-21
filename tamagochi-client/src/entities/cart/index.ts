@@ -1,3 +1,5 @@
+export { CartButton } from './ui/cart-button/CartButton';
+
 export { useCart } from './hooks/useCart';
 
 export { clearCart, default as cartReducer } from './store/cartSlice';

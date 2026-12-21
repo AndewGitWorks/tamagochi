@@ -1,0 +1,31 @@
+.cartButton {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+
+  width: 27px;
+  height: 27px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  color: var(--color-white);
+  background-color: #ff55e4;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .badge {
+    width: 25px !important;
+    height: 25px !important;
+    font-size: 18px;
+  }
+}

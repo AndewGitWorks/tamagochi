@@ -1,6 +1,8 @@
 import { NavLink } from 'react-router';
 
-import { BasketIcon, HeartIcon, ProfileIcon } from '@/assets/icons';
+import { HeartIcon, ProfileIcon } from '@/assets/icons';
+import { CartButton } from '@/entities/cart';
+import { useAppSelector } from '@/shared/store/hooks';
 import { AnimatedLogo, IconButton } from '@/shared/ui';
 
 import styles from './Header.module.css';
@@ -15,10 +17,11 @@ const menuItems = [
 const actionItems = [
   { path: '/profile', label: 'Профиль', Icon: ProfileIcon },
   { path: '/favourites', label: 'Избранное', Icon: HeartIcon },
-  { path: '/cart', label: 'Корзина', Icon: BasketIcon },
 ];
 
 export const Header = () => {
+  const authStatus = useAppSelector((state) => state.auth.authStatus);
+
   return (
     <header className={styles.header}>
       <AnimatedLogo to="/" className={styles.logo} end />
@@ -42,6 +45,7 @@ export const Header = () => {
             <Icon />
           </IconButton>
         ))}
+        {authStatus === 'authenticated' && <CartButton />}
       </nav>
     </header>
   );

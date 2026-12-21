@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 
 import type { Product } from '../services/products.types';
 
-import { getProductRequest } from '../services/productsService';
+import { getProductImageRequest, getProductRequest } from '../services/productsService';
 
 type ProductStatus = 'idle' | 'loading' | 'succeeded' | 'failed';
 
@@ -22,9 +22,21 @@ export const useProduct = (productId: number) => {
       try {
         setStatus('loading');
 
-        const productInfo = await getProductRequest(productId, { signal: controller.signal });
+        const [productInfo, productImage] = await Promise.allSettled([
+          getProductRequest(productId, { signal: controller.signal }),
+          getProductImageRequest(productId, { signal: controller.signal }),
+        ]);
 
-        setProduct(productInfo);
+        if (controller.signal.aborted) return;
+
+        if (productInfo.status === 'rejected') {
+          throw productInfo.reason;
+        }
+
+        const imageUrl =
+          productImage.status === 'fulfilled' ? (productImage.value[0] ?? null) : null;
+
+        setProduct({ ...productInfo.value, imageUrl });
         setStatus('succeeded');
       } catch (err: unknown) {
         if (axios.isCancel(err)) return;

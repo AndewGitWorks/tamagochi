@@ -10,6 +10,7 @@ export const mapProductDto = (dto: ProductDTO): Product => {
     seriesTitle: dto.seria_title,
     bio: dto.bio,
     description: dto.description,
+    imageUrl: null,
     specifications: {
       color: dto.specifications?.color ?? null,
       recommendedAge: dto.specifications?.recommended_age ?? null,

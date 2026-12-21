@@ -4,6 +4,16 @@ import type { Product, ProductsQueryParams } from '../services/products.types';
 
 import { getProductImageRequest, getProductsRequest } from '../services/productsService';
 
+const tryLoadImageUrl = async (productId: number) => {
+  try {
+    const images = await getProductImageRequest(productId);
+
+    return images[0] ?? null;
+  } catch {
+    return null;
+  }
+};
+
 export const fetchProducts = createAsyncThunk<
   Product[],
   ProductsQueryParams,
@@ -12,16 +22,12 @@ export const fetchProducts = createAsyncThunk<
   try {
     const products = await getProductsRequest(params);
 
-    const productsRequests = products.map(async (product) => {
-      const images = await getProductImageRequest(product.id);
+    const productsRequest = products.map(async (product) => ({
+      ...product,
+      imageUrl: await tryLoadImageUrl(product.id),
+    }));
 
-      return {
-        ...product,
-        imageUrl: images[0] ?? null,
-      };
-    });
-
-    const productsWithImages = await Promise.all(productsRequests);
+    const productsWithImages = await Promise.all(productsRequest);
 
     return productsWithImages;
   } catch {
